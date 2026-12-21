@@ -9,8 +9,21 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   try {
-    const { buku_tamu_id, status, petugas, catatan_internal } = req.body || {};
+    let { buku_tamu_id, status, petugas, catatan_internal } = req.body || {};
     if (!buku_tamu_id) return res.status(400).json({ ok: false, error: 'buku_tamu_id wajib diisi' });
+
+    const isAssigned = petugas && petugas !== 'Belum Di-assign';
+
+    // Logika otomatis:
+    // 1. Jika di-assign ke petugas tapi status masih 'Belum Di-assign' -> ubah ke 'Menunggu'
+    if (isAssigned && status === 'Belum Di-assign') {
+      status = 'Menunggu';
+    }
+    // 2. Jika petugas dikembalikan ke 'Belum Di-assign' -> status kembali 'Belum Di-assign'
+    if (!isAssigned) {
+      status = 'Belum Di-assign';
+      petugas = 'Belum Di-assign';
+    }
 
     await db.execute({
       sql: `
@@ -30,7 +43,7 @@ export default async function handler(req, res) {
       args: [buku_tamu_id, status, petugas, catatan_internal || '', status],
     });
 
-    res.status(200).json({ ok: true });
+    res.status(200).json({ ok: true, status, petugas });
   } catch (err) {
     res.status(500).json({ ok: false, error: err.message });
   }

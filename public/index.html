@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard Kanban Layanan - BBSPJIBBT (B4T)</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-slate-100 text-slate-800 h-screen overflow-hidden flex font-sans">
 
   <!-- LAYAR LOGIN -->
@@ -31,9 +33,11 @@
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <p id="activeUserName" class="text-sm font-semibold truncate">-</p>
-          <span id="activeUserRole" class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500/30 text-blue-100 mt-0.5">-</span>
+          <span id="activeUserRole"
+            class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500/30 text-blue-100 mt-0.5">-</span>
         </div>
-        <button onclick="logout()" class="text-xs bg-white/10 hover:bg-red-500/80 px-2.5 py-1.5 rounded-lg transition shrink-0">
+        <button onclick="logout()"
+          class="text-xs bg-white/10 hover:bg-red-500/80 px-2.5 py-1.5 rounded-lg transition shrink-0">
           Logout
         </button>
       </div>
@@ -53,7 +57,8 @@
   <!-- KONTEN UTAMA -->
   <div class="flex-1 flex flex-col min-w-0 h-full">
     <!-- Top Bar Filter -->
-    <header class="bg-white border-b border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+    <header
+      class="bg-white border-b border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
       <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
         <input id="searchInput" type="text" placeholder="Cari nama, instansi, WA, kode booking, atau TX-..."
           oninput="debounceLoad()"
@@ -77,7 +82,8 @@
       </div>
       <div class="flex items-center gap-2">
         <span id="statusIndicator" class="text-xs text-slate-500">Siap</span>
-        <button onclick="loadTickets()" class="bg-[#0f4c81] hover:bg-blue-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+        <button onclick="loadTickets()"
+          class="bg-[#0f4c81] hover:bg-blue-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
           Refresh
         </button>
       </div>
@@ -100,16 +106,22 @@
         <button onclick="closeModal()" class="text-white/80 hover:text-white text-xl font-bold px-2">&times;</button>
       </div>
       <div class="p-5 space-y-4 max-h-[80vh] overflow-y-auto text-sm">
-        <div id="mPpidBadge" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-bold px-3 py-2 rounded-lg">
+        <div id="mPpidBadge"
+          class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-bold px-3 py-2 rounded-lg">
           Eskalasi PPID — Aduan berat, pastikan kerahasiaan pelapor terjaga.
         </div>
         <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <div><span class="text-slate-500 block">Instansi</span><span id="mInstansi" class="font-semibold"></span></div>
-          <div><span class="text-slate-500 block">WhatsApp</span><a id="mWa" target="_blank" class="font-semibold text-green-600 hover:underline"></a></div>
+          <div><span class="text-slate-500 block">Instansi</span><span id="mInstansi" class="font-semibold"></span>
+          </div>
+          <div><span class="text-slate-500 block">WhatsApp</span><a id="mWa" target="_blank"
+              class="font-semibold text-green-600 hover:underline"></a></div>
           <div><span class="text-slate-500 block">Topik</span><span id="mTopik" class="font-semibold"></span></div>
-          <div><span class="text-slate-500 block">Detail / Kategori</span><span id="mDetail" class="font-semibold"></span></div>
-          <div><span class="text-slate-500 block">Kode Booking / VA</span><span id="mKode" class="font-mono font-semibold"></span></div>
-          <div><span class="text-slate-500 block">Ambil Sampel</span><span id="mSampel" class="font-semibold"></span></div>
+          <div><span class="text-slate-500 block">Detail / Kategori</span><span id="mDetail"
+              class="font-semibold"></span></div>
+          <div><span class="text-slate-500 block">Kode Booking / VA</span><span id="mKode"
+              class="font-mono font-semibold"></span></div>
+          <div><span class="text-slate-500 block">Ambil Sampel</span><span id="mSampel" class="font-semibold"></span>
+          </div>
         </div>
         <div>
           <span class="text-xs font-semibold text-slate-500 block mb-1">Pesan / Kebutuhan</span>
@@ -131,8 +143,11 @@
             class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
         </div>
         <div class="flex items-center justify-end gap-2 pt-2">
-          <button onclick="closeModal()" class="px-4 py-2 text-sm rounded-lg border border-slate-300 hover:bg-slate-50">Batal</button>
-          <button id="btnSaveTicket" onclick="saveTicket()" class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#0f4c81] hover:bg-blue-900 text-white">Simpan Perubahan</button>
+          <button onclick="closeModal()"
+            class="px-4 py-2 text-sm rounded-lg border border-slate-300 hover:bg-slate-50">Batal</button>
+          <button id="btnSaveTicket" onclick="saveTicket()"
+            class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#0f4c81] hover:bg-blue-900 text-white">Simpan
+            Perubahan</button>
         </div>
       </div>
     </div>
@@ -186,6 +201,16 @@
       document.getElementById('mPetugas').innerHTML = `<option value="Belum Di-assign">Belum Di-assign</option>` +
         USERS.map(u => `<option value="${u.nama}">${u.nama} (${u.role})</option>`).join('');
 
+      // Auto-ubah status saat SPV assign / unassign petugas
+      document.getElementById('mPetugas').addEventListener('change', (e) => {
+        const statusEl = document.getElementById('mStatus');
+        if (e.target.value !== 'Belum Di-assign' && statusEl.value === 'Belum Di-assign') {
+          statusEl.value = 'Menunggu';
+        } else if (e.target.value === 'Belum Di-assign') {
+          statusEl.value = 'Belum Di-assign';
+        }
+      });
+
       renderSidebarTopiks();
 
       const saved = JSON.parse(localStorage.getItem('b4t_user') || 'null');
@@ -193,6 +218,28 @@
         applyUser(saved);
         loadTickets();
       }
+    }
+    // Populate login list
+    document.getElementById('loginUserList').innerHTML = USERS.map(u => `
+        <button onclick="login('${u.nama}', '${u.role}')"
+          class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl border border-slate-200 hover:border-blue-600 hover:bg-blue-50 transition text-left">
+          <span class="font-semibold text-sm">${u.nama}</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${u.role}</span>
+        </button>
+      `).join('');
+
+    // Populate modal dropdowns
+    document.getElementById('mStatus').innerHTML = STATUSES.map(s => `<option value="${s.value}">${s.label}</option>`).join('');
+    document.getElementById('mPetugas').innerHTML = `<option value="Belum Di-assign">Belum Di-assign</option>` +
+      USERS.map(u => `<option value="${u.nama}">${u.nama} (${u.role})</option>`).join('');
+
+    renderSidebarTopiks();
+
+    const saved = JSON.parse(localStorage.getItem('b4t_user') || 'null');
+    if (saved) {
+      applyUser(saved);
+      loadTickets();
+    }
     }
 
     function login(nama, role) {
@@ -202,49 +249,43 @@
       loadTickets();
     }
 
+    let activeUser = null;
+
     function applyUser(user) {
+      activeUser = user;
       document.getElementById('activeUserName').textContent = user.nama;
       document.getElementById('activeUserRole').textContent = user.role;
       document.getElementById('loginScreen').classList.add('hidden');
+
+      const filterPetugas = document.getElementById('filterPetugas');
+      if (user.role === 'CS') {
+        // Kunci filter hanya untuk tiket yang di-assign ke CS tersebut
+        filterPetugas.value = user.nama;
+        filterPetugas.classList.add('hidden');
+      } else {
+        // SPV bebas melihat semua petugas
+        filterPetugas.value = '';
+        filterPetugas.classList.remove('hidden');
+      }
     }
 
     function logout() {
+      activeUser = null;
       localStorage.removeItem('b4t_user');
       document.getElementById('loginScreen').classList.remove('hidden');
-    }
-
-    function renderSidebarTopiks() {
-      document.getElementById('sidebarTopikList').innerHTML = TOPIKS.map(t => {
-        const label = t || 'Semua Topik';
-        const isActive = activeTopik === t;
-        return `
-          <button onclick="selectTopik('${t}')"
-            class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition ${
-              isActive ? 'bg-white text-[#0f4c81] font-bold shadow-sm' : 'text-blue-100 hover:bg-white/10'
-            }">
-            ${label}
-          </button>`;
-      }).join('');
-    }
-
-    function selectTopik(topik) {
-      activeTopik = topik;
-      renderSidebarTopiks();
-      loadTickets();
-    }
-
-    function debounceLoad() {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(loadTickets, 300);
     }
 
     async function loadTickets() {
       const indicator = document.getElementById('statusIndicator');
       indicator.textContent = 'Memuat...';
 
+      const petugasParam = activeUser && activeUser.role === 'CS'
+        ? activeUser.nama
+        : document.getElementById('filterPetugas').value;
+
       const params = new URLSearchParams({
         topik: activeTopik,
-        petugas: document.getElementById('filterPetugas').value,
+        petugas: petugasParam,
         q: document.getElementById('searchInput').value.trim(),
         limit: document.getElementById('filterLimit').value,
       });
@@ -265,7 +306,12 @@
 
     function renderKanban(counts, tickets) {
       const board = document.getElementById('kanbanBoard');
-      board.innerHTML = STATUSES.map(col => {
+      // Jika CS, sembunyikan kolom 'Belum Di-assign'
+      const visibleStatuses = activeUser && activeUser.role === 'CS'
+        ? STATUSES.filter(col => col.value !== 'Belum Di-assign')
+        : STATUSES;
+
+      board.innerHTML = visibleStatuses.map(col => {
         const items = tickets.filter(t => (t.status || 'Belum Di-assign') === col.value);
         const totalBadge = counts[col.value] ?? items.length;
         return `
@@ -366,4 +412,5 @@
     initApp();
   </script>
 </body>
+
 </html>

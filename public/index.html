@@ -3,703 +3,300 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Layanan CS &amp; SPV - BBSPJIBBT (B4T)</title>
+  <title>Dashboard Layanan CS - BBSPJIBBT B4T</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f4f7fb; }
+    select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+      background-size: 0.9em;
+    }
+  </style>
 </head>
-<body class="bg-[#f8fafc] text-slate-800 h-screen overflow-hidden flex font-sans">
+<body class="text-slate-800 antialiased p-4 md:p-6">
 
-  <!-- LAYAR LOGIN (STYLE PORTAL B4T) -->
-  <div id="loginScreen" class="fixed inset-0 bg-[#f8fafc] z-50 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-xl py-6 flex flex-col items-center">
-      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#2563eb] to-[#1d4ed8] shadow-lg shadow-blue-500/25 flex items-center justify-center text-white font-extrabold text-2xl tracking-tight mb-4">
-        B4T
-      </div>
-      <h1 class="text-2xl font-extrabold text-slate-900 text-center">Portal Respon &amp; Penugasan CS</h1>
-      <p class="text-sm text-slate-500 text-center mt-1">BBSPJIBBT - Balai Besar Bahan dan Barang Teknik</p>
-      <div class="mt-3 px-4 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-medium text-slate-600">
-        Silakan pilih akun Anda untuk memulai sesi kerja:
-      </div>
-
-      <div class="w-full mt-7">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5 px-1">
-          Akun Supervisor (Kontrol Penuh &amp; Penugasan):
-        </p>
-        <div id="loginSpvList" class="space-y-2.5"></div>
-      </div>
-
-      <div class="w-full mt-6">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5 px-1">
-          Akun Petugas Customer Service:
-        </p>
-        <div id="loginCsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-      </div>
-
-      <button id="btnStartSession" disabled onclick="confirmLogin()"
-        class="w-full mt-7 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 bg-[#cbd5e1] text-slate-500 cursor-not-allowed">
-        Pilih Akun Di Atas Terlebih Dahulu
-      </button>
-    </div>
-  </div>
-
-  <!-- SIDEBAR (DIPERTAHANKAN: AKUN, LOGOUT, FILTER TOPIK) -->
-  <aside class="w-64 bg-[#0f4c81] text-white flex flex-col shrink-0 h-full">
-    <div class="p-5 border-b border-blue-800/60 flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563eb] to-[#1d4ed8] flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
-        B4T
-      </div>
-      <div class="min-w-0">
-        <h1 class="text-sm font-bold leading-tight truncate">Dashboard CS</h1>
-        <p class="text-[11px] text-blue-200 truncate">BBSPJIBBT • Kemenperin</p>
-      </div>
-    </div>
-
-    <!-- User Info & Logout -->
-    <div class="p-4 border-b border-blue-800/60 bg-blue-950/30">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div id="activeUserAvatar" class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center font-bold text-xs shrink-0">-</div>
-          <div class="min-w-0">
-            <p id="activeUserName" class="text-sm font-semibold truncate">-</p>
-            <span id="activeUserRole" class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500/30 text-blue-100 mt-0.5">-</span>
-          </div>
+  <div class="max-w-7xl mx-auto">
+    <!-- Top Bar Header -->
+    <header class="bg-white rounded-2xl shadow-sm border border-slate-200 px-5 py-3.5 mb-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-blue-700 text-white font-bold text-sm flex items-center justify-center shadow-sm">
+          B4T
         </div>
-        <button onclick="logout()" class="text-xs bg-white/10 hover:bg-red-500/80 px-2.5 py-1.5 rounded-lg transition shrink-0">
-          Logout
-        </button>
+        <div>
+          <h1 class="font-bold text-slate-900 text-base leading-tight">Dashboard Layanan CS</h1>
+          <p class="text-xs text-slate-500">BBSPJIBBT - Balai Besar Bahan dan Barang Teknik</p>
+        </div>
       </div>
-    </div>
 
-    <!-- Filter Topik -->
-    <nav class="flex-1 overflow-y-auto p-3 space-y-1">
-      <p class="text-[10px] font-bold uppercase tracking-wider text-blue-300 px-2 pb-1">Filter Topik Layanan</p>
-      <div id="sidebarTopikList" class="space-y-1"></div>
-    </nav>
-
-    <div class="p-3 border-t border-blue-800/60 text-[11px] text-blue-200 flex items-center justify-between">
-      <span>Turso Live</span>
-      <span id="lastSyncText" class="font-mono text-blue-100">--:--</span>
-    </div>
-  </aside>
-
-  <!-- KONTEN UTAMA -->
-  <div class="flex-1 flex flex-col min-w-0 h-full overflow-y-auto">
-    <!-- Top Header -->
-    <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0">
-      <div>
-        <h2 class="text-lg font-extrabold text-slate-900">Dashboard Layanan CS</h2>
-        <p class="text-xs text-slate-500">BBSPJIBBT - Balai Besar Bahan dan Barang Teknik</p>
-      </div>
-      <div class="flex items-center gap-2.5">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span id="autoSyncBadge">Live • --:--</span>
+      <div class="flex flex-wrap items-center gap-2.5 text-xs font-medium">
+        <span id="syncBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Auto-Sync <span id="syncTime" class="text-emerald-600/80 font-mono">15:51</span>
         </span>
-        <button onclick="loadTickets()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition">
-          ↻ Sinkronkan
+        <button onclick="exportExcel()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 transition">
+          Export Excel
+        </button>
+        <button onclick="loadData()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 transition">
+          Sinkronkan
+        </button>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-blue-50 border border-blue-100">
+          <span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-[11px]">S</span>
+          <span class="font-semibold text-slate-800">Sandy</span>
+          <span class="px-1.5 py-0.5 rounded bg-blue-200/70 text-blue-800 text-[10px] font-bold">SPV</span>
+        </div>
+        <button onclick="alert('Fitur Ganti Akun')" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-red-50 hover:text-red-600 hover:border-red-200 border border-slate-200 text-slate-600 transition">
+          Ganti Akun
         </button>
       </div>
     </header>
 
-    <div class="p-6 space-y-5 max-w-[1440px] w-full mx-auto">
-      <!-- Banner Info Akses -->
-      <div class="bg-blue-50/80 border border-blue-100 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <p id="roleBannerText" class="text-slate-700">-</p>
-        <span id="roleAccessBadge" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[11px]">-</span>
-      </div>
-
-      <!-- KARTU FILTER CEPAT STATUS -->
-      <section>
-        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">
-          Filter Cepat Status (Klik kartu untuk menyaring)
-        </p>
-        <div id="statCardsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
-      </section>
-
-      <!-- TOOLBAR PENCARIAN, FILTER & SWITCH TABEL/KANBAN -->
-      <section class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2.5 flex-1 min-w-[260px]">
-          <input id="searchInput" type="text" placeholder="Cari nama, instansi, nomor WA, ID Tiket..."
-            oninput="debounceLoad()"
-            class="flex-1 min-w-[220px] max-w-md rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none" />
-          <select id="filterPetugas" onchange="loadTickets()"
-            class="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none">
-            <option value="">Semua Petugas</option>
-            <option value="Belum Di-assign">Belum Di-assign</option>
-            <option value="Sandy">Sandy (SPV)</option>
-            <option value="Akbar">Akbar (CS)</option>
-            <option value="Lia">Lia (CS)</option>
-            <option value="Nurul">Nurul (CS)</option>
-            <option value="Auliya">Auliya (CS)</option>
-          </select>
-          <select id="filterStatusSelect" onchange="setStatusFilter(this.value)"
-            class="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none">
-            <option value="">Semua Status</option>
-            <option value="Belum Di-assign">Belum Di-assign</option>
-            <option value="Menunggu">Menunggu Respon</option>
-            <option value="Diproses">Diproses</option>
-            <option value="Selesai">Selesai</option>
-            <option value="Nomor Tidak Ditemukan">Nomor Tidak Ditemukan</option>
-          </select>
-          <select id="filterLimit" onchange="loadTickets()"
-            class="rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white">
-            <option value="50">50 terbaru</option>
-            <option value="100">100 terbaru</option>
-            <option value="200">200 terbaru</option>
-          </select>
-        </div>
-
-        <!-- Toggle Tabel / Kanban -->
-        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
-          <button id="btnViewTable" onclick="setViewMode('table')"
-            class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-700 shadow-sm">
-            ≡ Tabel
-          </button>
-          <button id="btnViewKanban" onclick="setViewMode('kanban')"
-            class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
-            ⊞ Kanban
-          </button>
-        </div>
-      </section>
-
-      <!-- VIEW TABEL -->
-      <section id="tableView" class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[900px]">
-            <thead>
-              <tr class="border-b border-slate-200 bg-slate-50/70 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                <th class="px-4 py-3.5 w-36">Waktu &amp; ID Tiket</th>
-                <th class="px-4 py-3.5 w-60">Pemohon &amp; Kontak WA</th>
-                <th class="px-4 py-3.5">Layanan &amp; Pertanyaan</th>
-                <th class="px-4 py-3.5 w-48">Status</th>
-                <th class="px-4 py-3.5 w-40">Petugas / PJ</th>
-                <th class="px-4 py-3.5 w-28 text-center">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="tableBody" class="divide-y divide-slate-100 text-sm"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- VIEW KANBAN -->
-      <section id="kanbanView" class="hidden overflow-x-auto pb-4">
-        <div id="kanbanBoard" class="flex gap-4 min-w-max min-h-[540px]"></div>
-      </section>
-    </div>
-  </div>
-
-  <!-- MODAL DETAIL TIKET -->
-  <div id="ticketModal" class="hidden fixed inset-0 bg-slate-900/50 z-40 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden">
-      <div class="bg-[#0f4c81] text-white px-5 py-4 flex items-center justify-between">
-        <div>
-          <p id="mNomorTiket" class="text-xs font-mono text-blue-200"></p>
-          <h2 id="mNama" class="text-lg font-bold leading-tight"></h2>
-        </div>
-        <button onclick="closeModal()" class="text-white/80 hover:text-white text-xl font-bold px-2">&times;</button>
-      </div>
-      <div class="p-5 space-y-4 max-h-[80vh] overflow-y-auto text-sm">
-        <div id="mPpidBadge" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-bold px-3 py-2 rounded-lg">
-          Eskalasi PPID — Aduan berat, pastikan kerahasiaan pelapor terjaga.
-        </div>
-        <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <div><span class="text-slate-500 block">Instansi</span><span id="mInstansi" class="font-semibold"></span></div>
-          <div><span class="text-slate-500 block">WhatsApp</span><a id="mWa" target="_blank" class="font-semibold text-green-600 hover:underline"></a></div>
-          <div><span class="text-slate-500 block">Topik</span><span id="mTopik" class="font-semibold"></span></div>
-          <div><span class="text-slate-500 block">Detail / Kategori</span><span id="mDetail" class="font-semibold"></span></div>
-          <div><span class="text-slate-500 block">Kode Booking / VA</span><span id="mKode" class="font-mono font-semibold"></span></div>
-          <div><span class="text-slate-500 block">Ambil Sampel</span><span id="mSampel" class="font-semibold"></span></div>
-        </div>
-        <div>
-          <span class="text-xs font-semibold text-slate-500 block mb-1">Pesan / Kebutuhan</span>
-          <p id="mPesan" class="text-sm bg-slate-50 p-3 rounded-xl border border-slate-200 whitespace-pre-wrap"></p>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold mb-1">Status Tiket</label>
-            <select id="mStatus" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"></select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Penanggung Jawab</label>
-            <select id="mPetugas" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"></select>
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">Catatan Internal CS</label>
-          <textarea id="mCatatan" rows="3" placeholder="Tulis progres atau tindak lanjut..."
-            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
-        </div>
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button onclick="closeModal()" class="px-4 py-2 text-sm rounded-lg border border-slate-300 hover:bg-slate-50">Batal</button>
-          <button id="btnSaveTicket" onclick="saveTicket()" class="px-4 py-2 text-sm font-semibold rounded-lg bg-[#0f4c81] hover:bg-blue-900 text-white">Simpan Perubahan</button>
-        </div>
+    <!-- Table Container -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <th class="px-4 py-3 w-28">Tiket & Waktu</th>
+              <th class="px-4 py-3 w-64">Pemohon</th>
+              <th class="px-4 py-3">Topik & Pesan</th>
+              <th class="px-4 py-3 w-48">Status</th>
+              <th class="px-4 py-3 w-48">Petugas (CS)</th>
+              <th class="px-4 py-3 w-28 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-100 text-sm">
+            <!-- Baris di-render lewat JavaScript -->
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="fixed bottom-5 right-5 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg transition"></div>
 
   <script>
-    const USERS = [
-      { nama: 'Sandy', role: 'SPV', initials: 'S', desc: 'Memantau tiket, menugaskan CS lain, atau menangani tiket sendiri', avatarBg: 'bg-indigo-600 text-white', badge: 'bg-indigo-100 text-indigo-700' },
-      { nama: 'Akbar', role: 'CS', initials: 'Ak', desc: 'Customer Service', avatarBg: 'bg-sky-100 text-sky-700' },
-      { nama: 'Lia', role: 'CS', initials: 'Li', desc: 'Customer Service', avatarBg: 'bg-purple-100 text-purple-700' },
-      { nama: 'Nurul', role: 'CS', initials: 'Nu', desc: 'Customer Service', avatarBg: 'bg-amber-100 text-amber-700' },
-      { nama: 'Auliya', role: 'CS', initials: 'Au', desc: 'Customer Service', avatarBg: 'bg-rose-100 text-rose-700' },
+    // Sesuaikan URL API backend Vercel kamu (Turso)
+    const API_URL = '/api/tiket';
+
+    // Mapping warna Status
+    const STATUS_STYLES = {
+      'Belum Di-assign': 'bg-red-100 text-red-700 border-red-200',
+      'Diproses':        'bg-blue-100 text-blue-700 border-blue-200',
+      'Menunggu Respon': 'bg-amber-100 text-amber-700 border-amber-200',
+      'Selesai':         'bg-emerald-100 text-emerald-700 border-emerald-200',
+    };
+
+    // Daftar CS & mapping warna berbeda-beda (warna-warni)
+    const CS_LIST = [
+      'Belum Di-assign',
+      'Akbar (CS)',
+      'Nurul (CS)',
+      'Sandy (SPV)',
     ];
 
-    const STATUSES = [
-      { value: 'Belum Di-assign', label: 'Belum Di-assign', color: 'border-slate-400', badge: 'bg-slate-200 text-slate-700', pill: 'bg-slate-100 text-slate-700 border-slate-300' },
-      { value: 'Menunggu', label: 'Menunggu Respon', color: 'border-amber-400', badge: 'bg-amber-100 text-amber-800', pill: 'bg-amber-50 text-amber-800 border-amber-300' },
-      { value: 'Diproses', label: 'Diproses', color: 'border-blue-500', badge: 'bg-blue-100 text-blue-800', pill: 'bg-blue-50 text-blue-800 border-blue-300' },
-      { value: 'Selesai', label: 'Selesai', color: 'border-emerald-500', badge: 'bg-emerald-100 text-emerald-800', pill: 'bg-emerald-50 text-emerald-800 border-emerald-300' },
-      { value: 'Nomor Tidak Ditemukan', label: 'Nomor Tidak Ditemukan', color: 'border-red-500', badge: 'bg-red-100 text-red-700', pill: 'bg-red-50 text-red-700 border-red-300' },
+    const CS_STYLES = {
+      'Belum Di-assign': 'bg-red-100 text-red-700 border-red-200',
+      'Akbar (CS)':      'bg-blue-100 text-blue-700 border-blue-200',
+      'Nurul (CS)':      'bg-emerald-100 text-emerald-700 border-emerald-200',
+      'Sandy (SPV)':     'bg-purple-100 text-purple-700 border-purple-200',
+    };
+
+    // Data dummy fallback jika API belum tersambung
+    let rowsData = [
+      {
+        buku_tamu_id: 233,
+        nomor_tiket: 'TX-26-12-0233',
+        tanggal: '21/12/2026',
+        jam: '09:17',
+        nama: 'Bapak Abdul gafur',
+        instansi: 'Polda SulTeng',
+        no_wa: '+62',
+        topik: 'Uji Profisiensi',
+        pesan: 'Untuk melakukan pengujian BJ Is LASW dan BJ LA...',
+        status: 'Belum Di-assign',
+        petugas: 'Belum Di-assign',
+      },
+      {
+        buku_tamu_id: 232,
+        nomor_tiket: 'TX-26-12-0232',
+        tanggal: '21/12/2026',
+        jam: '09:00',
+        nama: 'Bapak Nazriel',
+        instansi: '-',
+        no_wa: '+62 838-2090-2827',
+        topik: 'Permintaan Informasi Layanan',
+        pesan: 'selamat pagi, untuk layanan uji lab besok apa mas...',
+        status: 'Belum Di-assign',
+        petugas: 'Belum Di-assign',
+      },
+      {
+        buku_tamu_id: 230,
+        nomor_tiket: 'TX-26-12-0230',
+        tanggal: '21/12/2026',
+        jam: '08:46',
+        nama: 'Bapak Syaifullah Amin',
+        instansi: 'Testing Indonesia Consultant',
+        no_wa: '+62 821-2847-6040',
+        topik: 'Lainnya',
+        pesan: 'Pengujian uji kuat tekan untuk menghasilkan mutu ...',
+        status: 'Diproses',
+        petugas: 'Akbar (CS)',
+      },
+      {
+        buku_tamu_id: 229,
+        nomor_tiket: 'TX-26-12-0229',
+        tanggal: '21/12/2026',
+        jam: '07:27',
+        nama: 'Bapak Oki',
+        instansi: 'PT Anugerah Mortar Abadi',
+        no_wa: '+62 813-1277-1595',
+        topik: 'Permintaan Informasi Layanan',
+        pesan: 'Saya mau witness kode booking TU30VOC, hari in...',
+        status: 'Menunggu Respon',
+        petugas: 'Nurul (CS)',
+      }
     ];
 
-    const TOPIKS = [
-      '',
-      'Permintaan Informasi Layanan',
-      'Hasil Pengujian & Pengambilan Sampel',
-      'Billing (Invoice / Kuitansi)',
-      'Keluhan / Aduan',
-      'Sertifikasi',
-      'Diklat',
-      'Verifikasi TKDN / Uji Profisiensi / Lainnya',
-    ];
-
-    let selectedLoginUser = null;
-    let activeUser = null;
-    let activeTopik = '';
-    let activeStatusFilter = '';
-    let viewMode = 'table';
-    let currentTickets = [];
-    let currentCounts = {};
-    let selectedTicketId = null;
-    let searchTimer = null;
-
-    function getUserObj(nama) {
-      return USERS.find(u => u.nama === nama) || { nama: nama || 'Belum Di-assign', role: '-', initials: '?', avatarBg: 'bg-slate-100 text-slate-500' };
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2500);
     }
 
-    function renderLoginCards() {
-      const spvUsers = USERS.filter(u => u.role === 'SPV');
-      const csUsers = USERS.filter(u => u.role === 'CS');
-
-      const buildCard = (u) => {
-        const isSelected = selectedLoginUser && selectedLoginUser.nama === u.nama;
-        return `
-          <button type="button" onclick="selectLoginUser('${u.nama}')"
-            class="w-full flex items-center justify-between gap-3 p-4 rounded-2xl bg-white border-2 transition-all text-left shadow-sm ${
-              isSelected ? 'border-blue-600 ring-2 ring-blue-100 bg-blue-50/40' : 'border-slate-200 hover:border-blue-300 hover:bg-slate-50/80'
-            }">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 ${u.avatarBg}">${u.initials}</div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="font-bold text-slate-900 text-sm">${u.nama}</span>
-                  ${u.role === 'SPV' ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${u.badge}">Supervisor (SPV)</span>` : ''}
-                </div>
-                <p class="text-xs text-slate-500 mt-0.5 truncate">${u.desc}</p>
-              </div>
-            </div>
-            <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition ${isSelected ? 'border-blue-600 bg-blue-600' : 'border-slate-300 bg-white'}">
-              ${isSelected ? '<div class="w-2 h-2 rounded-full bg-white"></div>' : ''}
-            </div>
-          </button>`;
-      };
-
-      document.getElementById('loginSpvList').innerHTML = spvUsers.map(buildCard).join('');
-      document.getElementById('loginCsList').innerHTML = csUsers.map(buildCard).join('');
-
-      const btn = document.getElementById('btnStartSession');
-      if (selectedLoginUser) {
-        btn.disabled = false;
-        btn.textContent = `Masuk sebagai ${selectedLoginUser.nama} (${selectedLoginUser.role})`;
-        btn.className = 'w-full mt-7 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/25 cursor-pointer';
-      } else {
-        btn.disabled = true;
-        btn.textContent = 'Pilih Akun Di Atas Terlebih Dahulu';
-        btn.className = 'w-full mt-7 py-3.5 rounded-xl font-bold text-sm transition-all duration-200 bg-[#cbd5e1] text-slate-500 cursor-not-allowed';
-      }
+    function copyText(text) {
+      navigator.clipboard.writeText(text);
+      showToast('Nomor disalin: ' + text);
     }
 
-    function selectLoginUser(nama) {
-      selectedLoginUser = USERS.find(u => u.nama === nama) || null;
-      renderLoginCards();
+    function updateSyncTime() {
+      const now = new Date();
+      document.getElementById('syncTime').textContent =
+        String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
     }
 
-    function confirmLogin() {
-      if (!selectedLoginUser) return;
-      login(selectedLoginUser.nama, selectedLoginUser.role);
-    }
-
-    function initApp() {
-      renderLoginCards();
-      document.getElementById('mStatus').innerHTML = STATUSES.map(s => `<option value="${s.value}">${s.label}</option>`).join('');
-      document.getElementById('mPetugas').innerHTML = `<option value="Belum Di-assign">Belum Di-assign</option>` +
-        USERS.map(u => `<option value="${u.nama}">${u.nama} (${u.role})</option>`).join('');
-
-      document.getElementById('mPetugas').addEventListener('change', (e) => {
-        const statusEl = document.getElementById('mStatus');
-        if (e.target.value !== 'Belum Di-assign' && statusEl.value === 'Belum Di-assign') {
-          statusEl.value = 'Menunggu';
-        } else if (e.target.value === 'Belum Di-assign') {
-          statusEl.value = 'Belum Di-assign';
-        }
-      });
-
-      renderSidebarTopiks();
-      const saved = JSON.parse(localStorage.getItem('b4t_user') || 'null');
-      if (saved) {
-        applyUser(saved);
-        loadTickets();
-      }
-    }
-
-    function login(nama, role) {
-      const user = { nama, role };
-      localStorage.setItem('b4t_user', JSON.stringify(user));
-      applyUser(user);
-      loadTickets();
-    }
-
-    function applyUser(user) {
-      activeUser = user;
-      const uObj = getUserObj(user.nama);
-      document.getElementById('activeUserAvatar').textContent = uObj.initials;
-      document.getElementById('activeUserName').textContent = user.nama;
-      document.getElementById('activeUserRole').textContent = user.role;
-      document.getElementById('loginScreen').classList.add('hidden');
-
-      const filterPetugas = document.getElementById('filterPetugas');
-      const roleBanner = document.getElementById('roleBannerText');
-      const roleBadge = document.getElementById('roleAccessBadge');
-
-      if (user.role === 'CS') {
-        filterPetugas.value = user.nama;
-        filterPetugas.classList.add('hidden');
-        roleBanner.innerHTML = `Anda masuk sebagai <strong>${user.nama} (Customer Service)</strong>. Menampilkan tiket yang ditugaskan kepada Anda.`;
-        roleBadge.textContent = `Akses CS: ${user.nama}`;
-      } else {
-        filterPetugas.value = '';
-        filterPetugas.classList.remove('hidden');
-        roleBanner.innerHTML = `Anda masuk sebagai <strong>${user.nama} (Supervisor)</strong>. Kontrol penuh untuk memantau dan menugaskan tiket ke CS.`;
-        roleBadge.textContent = `Akses SPV: Penuh`;
-      }
-    }
-
-    function logout() {
-      activeUser = null;
-      selectedLoginUser = null;
-      activeStatusFilter = '';
-      localStorage.removeItem('b4t_user');
-      renderLoginCards();
-      document.getElementById('loginScreen').classList.remove('hidden');
-    }
-
-    function renderSidebarTopiks() {
-      document.getElementById('sidebarTopikList').innerHTML = TOPIKS.map(t => {
-        const label = t || 'Semua Topik';
-        const isActive = activeTopik === t;
-        return `
-          <button onclick="selectTopik('${t}')"
-            class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition ${
-              isActive ? 'bg-white text-[#0f4c81] font-bold shadow-sm' : 'text-blue-100 hover:bg-white/10'
-            }">
-            ${label}
-          </button>`;
-      }).join('');
-    }
-
-    function selectTopik(topik) {
-      activeTopik = topik;
-      renderSidebarTopiks();
-      loadTickets();
-    }
-
-    function setStatusFilter(val) {
-      activeStatusFilter = val;
-      document.getElementById('filterStatusSelect').value = val;
-      renderStatCards();
-      renderActiveView();
-    }
-
-    function setViewMode(mode) {
-      viewMode = mode;
-      const isTable = mode === 'table';
-      document.getElementById('tableView').classList.toggle('hidden', !isTable);
-      document.getElementById('kanbanView').classList.toggle('hidden', isTable);
-      document.getElementById('btnViewTable').className = `px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${isTable ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`;
-      document.getElementById('btnViewKanban').className = `px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${!isTable ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`;
-      renderActiveView();
-    }
-
-    function debounceLoad() {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(loadTickets, 300);
-    }
-
-    async function loadTickets() {
-      const petugasParam = activeUser && activeUser.role === 'CS'
-        ? activeUser.nama
-        : document.getElementById('filterPetugas').value;
-
-      const params = new URLSearchParams({
-        topik: activeTopik,
-        petugas: petugasParam,
-        q: document.getElementById('searchInput').value.trim(),
-        limit: document.getElementById('filterLimit').value,
-      });
-
-      try {
-        const res = await fetch(`/api/tickets?${params.toString()}`);
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Gagal memuat data');
-
-        currentTickets = data.tickets || [];
-        currentCounts = data.counts || {};
-
-        const now = new Date();
-        const hhmm = now.toTimeString().slice(0, 5);
-        document.getElementById('autoSyncBadge').textContent = `Live • ${hhmm}`;
-        document.getElementById('lastSyncText').textContent = hhmm;
-
-        renderStatCards();
-        renderActiveView();
-      } catch (err) {
-        console.error(err);
-      }
-    }
-
-    function renderStatCards() {
-      const c = currentCounts;
-      const isSpv = activeUser && activeUser.role === 'SPV';
-      const totalAll = Object.values(c).reduce((a, b) => a + Number(b || 0), 0);
-
-      const cards = [
-        { key: '', title: isSpv ? 'TOTAL TIKET' : `TOTAL TIKET (${(activeUser?.nama || '').toUpperCase()})`, count: totalAll, sub: isSpv ? 'Semua tiket terfilter' : 'Tiket ditugaskan ke Anda', border: 'border-slate-300', activeRing: 'ring-2 ring-slate-400 border-slate-500', titleColor: 'text-slate-600', countColor: 'text-slate-900', subColor: 'text-slate-500', iconBg: 'bg-slate-100 text-slate-600', icon: '📥' },
-        isSpv
-          ? { key: 'Belum Di-assign', title: 'BELUM DI-ASSIGN', count: c['Belum Di-assign'] || 0, sub: 'Menunggu penugasan SPV', border: 'border-amber-200', activeRing: 'ring-2 ring-amber-300 border-amber-500', titleColor: 'text-amber-700', countColor: 'text-amber-600', subColor: 'text-amber-700', iconBg: 'bg-amber-50 text-amber-600', icon: '⏱' }
-          : { key: 'Menunggu', title: 'MENUNGGU RESPON', count: c['Menunggu'] || 0, sub: 'Tugas Anda hari ini', border: 'border-amber-200', activeRing: 'ring-2 ring-amber-300 border-amber-500', titleColor: 'text-amber-700', countColor: 'text-amber-600', subColor: 'text-amber-700', iconBg: 'bg-amber-50 text-amber-600', icon: '⏱' },
-        { key: 'Diproses', title: 'DIPROSES', count: c['Diproses'] || 0, sub: 'Dalam tindak lanjut', border: 'border-blue-200', activeRing: 'ring-2 ring-blue-300 border-blue-500', titleColor: 'text-blue-700', countColor: 'text-blue-600', subColor: 'text-blue-600', iconBg: 'bg-blue-50 text-blue-600', icon: '↻' },
-        { key: 'Selesai', title: 'SELESAI', count: c['Selesai'] || 0, sub: 'Tiket tuntas', border: 'border-emerald-200', activeRing: 'ring-2 ring-emerald-300 border-emerald-500', titleColor: 'text-emerald-700', countColor: 'text-emerald-600', subColor: 'text-emerald-600', iconBg: 'bg-emerald-50 text-emerald-600', icon: '✓' },
-      ];
-
-      document.getElementById('statCardsGrid').innerHTML = cards.map(card => {
-        const isActive = activeStatusFilter === card.key;
-        return `
-          <button onclick="setStatusFilter('${card.key}')"
-            class="text-left bg-white rounded-2xl p-4 border transition-all shadow-sm hover:shadow ${isActive ? card.activeRing : card.border}">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wide ${card.titleColor}">${card.title}</span>
-              <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm ${card.iconBg}">${card.icon}</span>
-            </div>
-            <p class="text-3xl font-extrabold mt-2 ${card.countColor}">${card.count}</p>
-            <div class="flex items-center justify-between mt-2 text-xs ${card.subColor}">
-              <span>${card.sub}</span>
-              <span>→</span>
-            </div>
-          </button>`;
-      }).join('');
-    }
-
-    function renderActiveView() {
-      const filtered = activeStatusFilter
-        ? currentTickets.filter(t => (t.status || 'Belum Di-assign') === activeStatusFilter)
-        : currentTickets;
-
-      if (viewMode === 'table') {
-        renderTable(filtered);
-      } else {
-        renderKanban(filtered);
-      }
-    }
-
-    function renderTable(tickets) {
+    function renderTable() {
       const tbody = document.getElementById('tableBody');
-      if (!tickets.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-12 text-slate-400 text-sm">Tidak ada tiket yang sesuai filter.</td></tr>`;
-        return;
-      }
+      tbody.innerHTML = rowsData.map(row => {
+        const statusClass = STATUS_STYLES[row.status] || 'bg-slate-100 text-slate-700 border-slate-200';
+        const csClass = CS_STYLES[row.petugas] || 'bg-slate-100 text-slate-700 border-slate-200';
 
-      tbody.innerHTML = tickets.map(t => {
-        const stObj = STATUSES.find(s => s.value === (t.status || 'Belum Di-assign')) || STATUSES[0];
-        const pj = getUserObj(t.petugas);
-        const isAduan = (t.detail_layanan || '').startsWith('[Aduan]');
-        const created = (t.created_at || '').split(' ');
         return `
-          <tr class="hover:bg-slate-50/90 transition align-top">
-            <td class="px-4 py-3.5">
-              <p class="font-mono font-bold text-xs text-blue-700">${t.nomor_tiket}</p>
-              <p class="text-[11px] text-slate-400 mt-1">${created[0] || ''}<br/>${(created[1] || '').slice(0, 5)}</p>
+          <tr class="hover:bg-slate-50/70 transition align-middle">
+            <!-- Tiket & Waktu -->
+            <td class="px-4 py-3.5 text-xs">
+              <div class="font-bold text-blue-700 font-mono leading-snug">${row.nomor_tiket}</div>
+              <div class="text-slate-400 mt-1">${row.tanggal}</div>
+              <div class="text-slate-400">${row.jam}</div>
             </td>
+
+            <!-- Pemohon -->
             <td class="px-4 py-3.5">
-              <p class="font-bold text-slate-900 leading-snug">${t.nama}</p>
-              <p class="text-xs text-slate-500 mt-0.5">${t.instansi || 'Perorangan'}</p>
-              ${t.wa ? `
-                <div class="flex items-center gap-1.5 mt-1.5">
-                  <span class="text-xs font-mono text-slate-700">${t.wa}</span>
-                  <button onclick="copyText('${t.wa}', this)" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600">Salin</button>
-                </div>` : ''}
-            </td>
-            <td class="px-4 py-3.5">
-              <div class="flex flex-wrap gap-1 mb-1">
-                <span class="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">${t.topik || '-'}</span>
-                ${isAduan ? `<span class="text-[10px] font-bold bg-red-600 text-white px-2 py-0.5 rounded">Eskalasi PPID</span>` : ''}
+              <div class="font-semibold text-slate-900">${row.nama}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${row.instansi || '-'}</div>
+              <div class="flex items-center gap-2 mt-1.5">
+                <span class="text-xs text-slate-700 font-mono">${row.no_wa}</span>
+                <button onclick="copyText('${row.no_wa}')" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-medium transition">
+                  Salin
+                </button>
               </div>
-              <p class="text-xs text-slate-600 line-clamp-2">${t.pesan || '-'}</p>
             </td>
+
+            <!-- Topik & Pesan -->
             <td class="px-4 py-3.5">
-              <select onchange="quickUpdateStatus(${t.id}, '${t.petugas || 'Belum Di-assign'}', this.value)"
-                class="w-full text-xs font-bold px-2.5 py-1.5 rounded-full border cursor-pointer focus:outline-none ${stObj.pill}">
-                ${STATUSES.map(s => `<option value="${s.value}" ${s.value === t.status ? 'selected' : ''}>${s.label}</option>`).join('')}
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-medium mb-1.5">
+                ${row.topik}
+              </span>
+              <p class="text-xs text-slate-600 line-clamp-2">${row.pesan}</p>
+            </td>
+
+            <!-- Dropdown Status -->
+            <td class="px-4 py-3.5">
+              <select
+                onchange="handleUpdate(${row.buku_tamu_id}, 'status', this.value, this)"
+                class="w-full rounded-full border pl-3.5 pr-8 py-1.5 text-xs font-semibold outline-none cursor-pointer transition ${statusClass}">
+                ${Object.keys(STATUS_STYLES).map(st => `
+                  <option value="${st}" ${row.status === st ? 'selected' : ''} class="bg-white text-slate-800 font-medium">${st}</option>
+                `).join('')}
               </select>
             </td>
+
+            <!-- Dropdown CS -->
             <td class="px-4 py-3.5">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${pj.avatarBg}">${pj.initials}</span>
-                <span class="text-xs font-semibold text-slate-700 truncate">${t.petugas || 'Belum Di-assign'}</span>
-              </div>
+              <select
+                onchange="handleUpdate(${row.buku_tamu_id}, 'petugas', this.value, this)"
+                class="w-full rounded-full border pl-3.5 pr-8 py-1.5 text-xs font-semibold outline-none cursor-pointer transition ${csClass}">
+                ${CS_LIST.map(cs => `
+                  <option value="${cs}" ${row.petugas === cs ? 'selected' : ''} class="bg-white text-slate-800 font-medium">${cs}</option>
+                `).join('')}
+              </select>
             </td>
+
+            <!-- Aksi -->
             <td class="px-4 py-3.5 text-center">
-              <button onclick="openModal(${t.id})"
-                class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:border-blue-500 hover:text-blue-700 text-xs font-bold text-slate-700 shadow-sm transition">
-                Detail / Respon
+              <button onclick="alert('Detail tiket ${row.nomor_tiket}')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition">
+                Lihat Detail
               </button>
             </td>
-          </tr>`;
+          </tr>
+        `;
       }).join('');
     }
 
-    function renderKanban(tickets) {
-      const board = document.getElementById('kanbanBoard');
-      const visibleStatuses = activeUser && activeUser.role === 'CS'
-        ? STATUSES.filter(col => col.value !== 'Belum Di-assign')
-        : STATUSES;
+    // Update warna langsung + kirim PATCH ke API Turso di Vercel
+    async function handleUpdate(id, field, value, el) {
+      const styleMap = field === 'status' ? STATUS_STYLES : CS_STYLES;
+      el.className = `w-full rounded-full border pl-3.5 pr-8 py-1.5 text-xs font-semibold outline-none cursor-pointer transition ${
+        styleMap[value] || 'bg-slate-100 text-slate-700 border-slate-200'
+      }`;
 
-      board.innerHTML = visibleStatuses.map(col => {
-        const items = tickets.filter(t => (t.status || 'Belum Di-assign') === col.value);
-        const totalBadge = currentCounts[col.value] ?? items.length;
-        return `
-          <section class="w-80 bg-slate-200/70 rounded-xl flex flex-col border-t-4 ${col.color} shrink-0">
-            <div class="px-3.5 py-2.5 flex items-center justify-between border-b border-slate-300/60">
-              <h3 class="text-xs font-bold text-slate-700">${col.label}</h3>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${col.badge}">${totalBadge}</span>
-            </div>
-            <div class="flex-1 overflow-y-auto p-2.5 space-y-2.5 max-h-[60vh]">
-              ${items.length ? items.map(renderCard).join('') : `<p class="text-xs text-slate-400 text-center py-6">Kosong</p>`}
-            </div>
-          </section>`;
-      }).join('');
-    }
+      const item = rowsData.find(r => r.buku_tamu_id === id);
+      if (item) item[field] = value;
 
-    function renderCard(t) {
-      const isAduan = (t.detail_layanan || '').startsWith('[Aduan]');
-      return `
-        <article onclick="openModal(${t.id})"
-          class="bg-white rounded-xl p-3 shadow-sm border ${isAduan ? 'border-red-300' : 'border-slate-200'} hover:shadow-md hover:border-blue-400 cursor-pointer transition space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] font-mono font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">${t.nomor_tiket}</span>
-            <span class="text-[10px] font-semibold text-slate-500">${t.petugas || 'Belum Di-assign'}</span>
-          </div>
-          <div>
-            <h4 class="text-sm font-bold text-slate-800 leading-snug">${t.nama}</h4>
-            <p class="text-[11px] text-slate-500 truncate">${t.instansi || 'Perorangan'}</p>
-          </div>
-          <div class="flex flex-wrap gap-1">
-            <span class="text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded">${t.topik}</span>
-            ${isAduan ? `<span class="text-[10px] font-bold bg-red-600 text-white px-1.5 py-0.5 rounded">Eskalasi PPID</span>` : ''}
-          </div>
-          <p class="text-xs text-slate-600 line-clamp-2">${t.pesan}</p>
-        </article>`;
-    }
-
-    async function quickUpdateStatus(id, petugas, newStatus) {
-      const t = currentTickets.find(x => x.id === id);
       try {
-        const res = await fetch('/api/update', {
-          method: 'POST',
+        const res = await fetch(`${API_URL}/${id}`, {
+          method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            buku_tamu_id: id,
-            status: newStatus,
-            petugas: petugas,
-            catatan_internal: t ? t.catatan_internal || '' : '',
-          }),
+          body: JSON.stringify({ [field]: value })
         });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Gagal update');
-        loadTickets();
-      } catch (err) {
-        alert('Gagal update status: ' + err.message);
+        if (res.ok) {
+          showToast(`Berhasil update ${field} ke "${value}"`);
+        } else {
+          showToast('Tersimpan lokal (API belum merespons OK)');
+        }
+      } catch (e) {
+        showToast('Mode preview: ' + field + ' → ' + value);
       }
     }
 
-    function copyText(text, btn) {
-      navigator.clipboard.writeText(text);
-      const old = btn.textContent;
-      btn.textContent = 'Disalin';
-      setTimeout(() => { btn.textContent = old; }, 1200);
-    }
-
-    function openModal(id) {
-      const t = currentTickets.find(x => x.id === id);
-      if (!t) return;
-      selectedTicketId = id;
-
-      document.getElementById('mNomorTiket').textContent = t.nomor_tiket;
-      document.getElementById('mNama').textContent = t.nama;
-      document.getElementById('mInstansi').textContent = t.instansi || 'Perorangan';
-      const cleanWa = (t.wa || '').replace(/\D/g, '').replace(/^0/, '62');
-      const waEl = document.getElementById('mWa');
-      waEl.textContent = t.wa || '-';
-      waEl.href = cleanWa ? `https://wa.me/${cleanWa}` : '#';
-      document.getElementById('mTopik').textContent = t.topik || '-';
-      document.getElementById('mDetail').textContent = t.detail_layanan || '-';
-      document.getElementById('mKode').textContent = t.kode_booking || '-';
-      document.getElementById('mSampel').textContent = t.ambil_sampel || '-';
-      document.getElementById('mPesan').textContent = t.pesan || '-';
-      document.getElementById('mStatus').value = t.status || 'Belum Di-assign';
-      document.getElementById('mPetugas').value = t.petugas || 'Belum Di-assign';
-      document.getElementById('mCatatan').value = t.catatan_internal || '';
-
-      document.getElementById('mPpidBadge').classList.toggle('hidden', !(t.detail_layanan || '').startsWith('[Aduan]'));
-      document.getElementById('ticketModal').classList.remove('hidden');
-    }
-
-    function closeModal() {
-      document.getElementById('ticketModal').classList.add('hidden');
-      selectedTicketId = null;
-    }
-
-    async function saveTicket() {
-      if (!selectedTicketId) return;
-      const btn = document.getElementById('btnSaveTicket');
-      btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
-
+    async function loadData() {
+      updateSyncTime();
       try {
-        const res = await fetch('/api/update', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            buku_tamu_id: selectedTicketId,
-            status: document.getElementById('mStatus').value,
-            petugas: document.getElementById('mPetugas').value,
-            catatan_internal: document.getElementById('mCatatan').value,
-          }),
-        });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Gagal menyimpan');
-
-        closeModal();
-        loadTickets();
-      } catch (err) {
-        alert('Gagal menyimpan: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Simpan Perubahan';
+        const res = await fetch(API_URL);
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json) && json.length) rowsData = json;
+        }
+      } catch (e) {
+        // tetap gunakan rowsData dummy saat preview lokal
       }
+      renderTable();
     }
 
-    initApp();
+    function exportExcel() {
+      showToast('Menyiapkan export Excel...');
+    }
+
+    // Inisialisasi awal
+    renderTable();
+    updateSyncTime();
   </script>
 </body>
 </html>

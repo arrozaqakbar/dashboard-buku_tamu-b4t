@@ -994,7 +994,9 @@
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}: ${await res.text()}`);
         }
-        const rows = await res.json();
+        const payload = await res.json();
+        // API mengembalikan { rows, meta } atau array langsung (kompatibilitas)
+        const rows = Array.isArray(payload) ? payload : payload.rows || [];
         allTickets = (rows || []).map(mapTicketRow);
 
         const now = new Date();

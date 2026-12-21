@@ -1,5 +1,5 @@
 import { turso, setCors } from "../../lib/turso.js";
-import { ensureSchema } from "../../lib/schema.js";
+import { ensureSchema, buildDashboardSelect } from "../../lib/schema.js";
 
 export default async function handler(req, res) {
   setCors(res);
@@ -10,39 +10,39 @@ export default async function handler(req, res) {
   }
 
   try {
-    await ensureSchema();
+    // ensureSchema dinormalisasi sekuatnya; jika sebagian gagal,
+    // buildDashboardSelect otomatis hanya memakai kolom yang benar-benar
+    // ada sehingga tidak memicu error "no such column".
+    let schemaOk = true;
+    try {
+      await ensureSchema();
+    } catch (schemaErr) {
+      schemaOk = false;
+      console.error("ensureSchema failed, using minimal query:", schemaErr.message);
+    }
 
-    // LEFT JOIN supaya entri buku_tamu yang belum punya tiket dashboard
-    // tetap muncul di dashboard (sebelumnya INNER JOIN menyembunyikannya).
-    // COALESCE menangani perbedaan nama kolom antar versi skema
-    // (kontak vs wa, keperluan vs topik, tidak ada pesan -> pakai keperluan).
-    const result = await turso.execute(`
-      SELECT
-        td.id AS ticket_id,
-        bt.id AS buku_tamu_id,
-        COALESCE(td.nomor_tiket, 'BT-' || bt.id) AS nomor_tiket,
-        COALESCE(td.status, 'Menunggu') AS status,
-        td.petugas,
-        td.catatan_internal,
-        td.updated_at,
-        td.selesai_at,
-        bt.created_at,
-        bt.nama,
-        COALESCE(bt.wa, bt.kontak) AS wa,
-        bt.instansi,
-        COALESCE(bt.topik, bt.keperluan) AS topik,
-        bt.detail_layanan,
-        bt.kode_booking,
-        bt.ambil_sampel,
-        COALESCE(bt.pesan, bt.keperluan) AS pesan,
-        bt.email,
-        bt.sumber_info
-      FROM buku_tamu bt
-      LEFT JOIN tiket_dashboard td ON td.buku_tamu_id = bt.id
-      ORDER BY bt.created_at DESC, bt.id DESC
-    `);
+    let result;
+    try {
+      result = await turso.execute(buildDashboardSelect());
+    } catch (queryErr) {
+      // Jaring pengaman terakhir: jika query dinamis tetap gagal, jalankan
+      // SELECT minimal yang hanya menyentuh kolom inti buku_tamu.
+      console.error("dashboard query failed, using minimal:", queryErr.message);
+      result = await turso.execute(
+        `SELECT NULL AS ticket_id, id AS buku_tamu_id, 'BT-' || id AS nomor_tiket,
+                'Menunggu' AS status, NULL AS petugas, NULL AS catatan_internal,
+                NULL AS updated_at, NULL AS selesai_at, created_at, nama,
+                NULL AS wa, instansi, keperluan AS topik, NULL AS detail_layanan,
+                NULL AS kode_booking, NULL AS ambil_sampel, keperluan AS pesan,
+                NULL AS email, NULL AS sumber_info
+         FROM buku_tamu ORDER BY created_at DESC, id DESC`
+      );
+    }
 
-    return res.status(200).json(result.rows);
+    return res.status(200).json({
+      rows: result.rows,
+      meta: { schemaNormalized: schemaOk },
+    });
   } catch (err) {
     console.error(err);
     return res.status(500).json({ error: err.message });

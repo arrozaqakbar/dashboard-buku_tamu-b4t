@@ -1,4 +1,5 @@
 import { turso, setCors } from "../../lib/turso.js";
+import { ensureSchema, createGuestEntryWithTicket } from "../../lib/schema.js";
 
 export default async function handler(req, res) {
   setCors(res);
@@ -6,23 +7,38 @@ export default async function handler(req, res) {
 
   try {
     if (req.method === "GET") {
-      const result = await turso.execute("SELECT * FROM buku_tamu ORDER BY created_at DESC");
+      await ensureSchema();
+      const result = await turso.execute(
+        "SELECT * FROM buku_tamu ORDER BY created_at DESC, id DESC"
+      );
       return res.status(200).json(result.rows);
     }
 
     if (req.method === "POST") {
-      const { nama, instansi, keperluan, kontak } = req.body || {};
+      const b = req.body || {};
+      const nama = b.nama;
+      // 'keperluan' atau 'pesan'/'topik' boleh dipakai sebagai isi keperluan.
+      const keperluan = b.keperluan || b.pesan || b.topik;
       if (!nama || !keperluan) {
-        return res.status(400).json({ error: "Field 'nama' dan 'keperluan' wajib diisi" });
+        return res
+          .status(400)
+          .json({ error: "Field 'nama' dan 'keperluan' wajib diisi" });
       }
 
-      await turso.execute({
-        sql: `INSERT INTO buku_tamu (nama, instansi, keperluan, kontak)
-              VALUES (?, ?, ?, ?)`,
-        args: [nama, instansi || "", keperluan, kontak || ""],
+      // Tulis ke buku_tamu DAN tiket_dashboard sekaligus (atomik via batch),
+      // supaya data form selalu muncul di tiket dashboard.
+      const { bukuTamuId, nomorTiket } = await createGuestEntryWithTicket({
+        ...b,
+        nama,
+        keperluan,
       });
 
-      return res.status(201).json({ success: true });
+      return res.status(201).json({
+        success: true,
+        id: bukuTamuId,
+        bukuTamuId,
+        nomorTiket,
+      });
     }
 
     return res.status(405).json({ error: "Method not allowed" });

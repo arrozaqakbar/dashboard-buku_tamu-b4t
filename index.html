@@ -88,7 +88,9 @@
 <body
   class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
 
+  <!-- ========================================== -->
   <!-- 1. LANDING PAGE LOGIN -->
+  <!-- ========================================== -->
   <div id="loginScreen"
     class="min-h-screen flex flex-col justify-center items-center px-4 py-8 sm:py-12 bg-gradient-to-b from-slate-100 via-slate-50 to-indigo-50/40">
     <div class="w-full max-w-xl">
@@ -229,12 +231,15 @@
       </div>
 
       <p class="text-center text-[11px] sm:text-xs text-slate-400 mt-5 sm:mt-6">
-        Sistem Terintegrasi Turso Database & Vercel - Sinkronisasi Otomatis Tiap 2 Menit
+        Sistem Terintegrasi Google Sheet Master 12 Kolom - Sinkronisasi Otomatis Tiap 2 Menit
       </p>
     </div>
   </div>
 
+
+  <!-- ========================================== -->
   <!-- 2. DASHBOARD SCREEN -->
+  <!-- ========================================== -->
   <div id="dashboardScreen" class="min-h-screen flex flex-col hidden">
     <!-- TOP NAVBAR -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
@@ -342,11 +347,12 @@
           </span>
           <button onclick="resetKpiFilter()" id="btnResetFilter"
             class="hidden text-[11px] sm:text-xs text-indigo-600 hover:text-indigo-800 font-bold underline cursor-pointer ml-2 flex-shrink-0">
-            âœ• Reset Filter
+            ✕ Reset Filter
           </button>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4" id="kpiContainer">
+          <!-- CARD 1: TOTAL TIKET -->
           <div id="kpiCardTotal" onclick="filterByKpiCard('ALL')"
             class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 shadow-2xs cursor-pointer transition transform hover:-translate-y-0.5 hover:shadow-md relative group select-none active:scale-[0.98]">
             <div class="flex items-center justify-between">
@@ -369,6 +375,7 @@
             </div>
           </div>
 
+          <!-- CARD 2: BELUM DI-ASSIGN (SPV) / MENUNGGU RESPON (CS) -->
           <div id="kpiCard2" onclick="filterByKpiCard('CARD_2')"
             class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-amber-200 shadow-2xs cursor-pointer transition transform hover:-translate-y-0.5 hover:shadow-md relative group select-none active:scale-[0.98]">
             <div class="flex items-center justify-between">
@@ -388,6 +395,7 @@
             </div>
           </div>
 
+          <!-- CARD 3: SEDANG DIPROSES -->
           <div id="kpiCardDiproses" onclick="filterByKpiCard('Diproses')"
             class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-blue-200 shadow-2xs cursor-pointer transition transform hover:-translate-y-0.5 hover:shadow-md relative group select-none active:scale-[0.98]">
             <div class="flex items-center justify-between">
@@ -410,6 +418,7 @@
             </div>
           </div>
 
+          <!-- CARD 4: SELESAI -->
           <div id="kpiCardSelesai" onclick="filterByKpiCard('Selesai')"
             class="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-emerald-200 shadow-2xs cursor-pointer transition transform hover:-translate-y-0.5 hover:shadow-md relative group select-none active:scale-[0.98]">
             <div class="flex items-center justify-between">
@@ -449,17 +458,19 @@
 
         <div class="flex flex-wrap sm:flex-nowrap gap-2 items-center justify-between md:justify-end w-full md:w-auto">
           <div class="grid grid-cols-2 sm:grid-cols-3 md:flex gap-1.5 sm:gap-2 flex-1 sm:flex-none">
+            <!-- Filter Penugasan CS (Termasuk Sandy SPV) -->
             <select id="filterAssignee" onchange="onDropdownFilterChange()"
               class="w-full md:w-auto px-2.5 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
               <option value="ALL">Semua Penanggung Jawab</option>
               <option value="Belum Di-assign">Belum Di-assign</option>
-              <option value="Sandy">â­ Sandy (SPV)</option>
+              <option value="Sandy">⭐ Sandy (SPV)</option>
               <option value="Akbar">Akbar (CS)</option>
               <option value="Lia">Lia (CS)</option>
               <option value="Nurul">Nurul (CS)</option>
               <option value="Auliya">Auliya (CS)</option>
             </select>
 
+            <!-- Filter Layanan -->
             <select id="filterLayanan" onchange="applyFilterAndRender()"
               class="w-full md:w-auto px-2.5 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
               <option value="ALL">Semua Layanan</option>
@@ -469,6 +480,7 @@
               <option value="Aduan">Aduan / Keluhan</option>
             </select>
 
+            <!-- Filter Status -->
             <select id="filterStatus" onchange="onDropdownFilterChange()"
               class="w-full md:w-auto px-2.5 py-1.5 sm:py-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer col-span-2 sm:col-span-1">
               <option value="ALL">Semua Status</option>
@@ -480,6 +492,7 @@
             </select>
           </div>
 
+          <!-- Toggle View -->
           <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 flex-shrink-0">
             <button id="btnViewTable" onclick="switchViewMode('table')"
               class="px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-700 shadow-xs flex items-center transition cursor-pointer">
@@ -630,6 +643,7 @@
           </div>
         </div>
 
+        <!-- SEKSI SPV: ASSIGN CS / SANDY -->
         <div id="spvAssignSection" class="p-3 sm:p-3.5 rounded-xl border-2 border-indigo-200 bg-indigo-50/50 space-y-2">
           <div class="flex items-center justify-between">
             <span class="font-bold text-indigo-900 flex items-center text-[11px] sm:text-xs">
@@ -648,16 +662,17 @@
             <label class="block text-[11px] font-semibold text-slate-700 mb-1">Pilih Penanggung Jawab:</label>
             <select id="modalSpvAssigneeSelect" onchange="onSpvAssigneeChanged()"
               class="w-full text-xs font-bold px-3 py-2 border rounded-xl bg-white border-indigo-300 focus:ring-2 focus:ring-indigo-500 text-indigo-900 outline-none">
-              <option value="Belum Di-assign">ðŸ”´ Belum Di-assign (Belum Ada Petugas)</option>
-              <option value="Sandy">â­ Sandy (SPV)</option>
-              <option value="Akbar">ðŸ‘¤ Akbar (CS)</option>
-              <option value="Lia">ðŸ‘¤ Lia (CS)</option>
-              <option value="Nurul">ðŸ‘¤ Nurul (CS)</option>
-              <option value="Auliya">ðŸ‘¤ Auliya (CS)</option>
+              <option value="Belum Di-assign">🔴 Belum Di-assign (Belum Ada Petugas)</option>
+              <option value="Sandy">⭐ Sandy (SPV)</option>
+              <option value="Akbar">👤 Akbar (CS)</option>
+              <option value="Lia">👤 Lia (CS)</option>
+              <option value="Nurul">👤 Nurul (CS)</option>
+              <option value="Auliya">👤 Auliya (CS)</option>
             </select>
           </div>
         </div>
 
+        <!-- SEKSI RESPON -->
         <div class="border-t border-slate-200 pt-3 space-y-3">
           <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center">
             <svg class="w-3.5 h-3.5 mr-1 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -673,11 +688,11 @@
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">Status Respon Tiket</label>
               <select id="modalStatusSelect"
                 class="w-full text-xs font-semibold px-3 py-2 border rounded-xl bg-white border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
-                <option value="Belum Di-assign">ðŸ”´ Belum Di-assign</option>
-                <option value="Menunggu">ðŸŸ¡ Menunggu Respon</option>
-                <option value="Diproses">ðŸ”µ Diproses</option>
-                <option value="Selesai">ðŸŸ¢ Selesai</option>
-                <option value="Nomor Tidak Ditemukan">ðŸŸ£ Nomor Tidak Ditemukan</option>
+                <option value="Belum Di-assign">🔴 Belum Di-assign</option>
+                <option value="Menunggu">🟡 Menunggu Respon</option>
+                <option value="Diproses">🔵 Diproses</option>
+                <option value="Selesai">🟢 Selesai</option>
+                <option value="Nomor Tidak Ditemukan">🟣 Nomor Tidak Ditemukan</option>
               </select>
             </div>
             <div>
@@ -710,7 +725,8 @@
           </div>
 
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Catatan Respon Petugas CS</label>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Catatan Respon Petugas CS (Kolom
+              L)</label>
             <textarea id="modalCatatanCS" rows="3"
               placeholder="Contoh: Sudah dihubungi via WA. Pemohon mengonfirmasi sampel uji akan dikirim..."
               class="w-full text-xs p-2.5 border rounded-xl border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-slate-800"></textarea>
@@ -721,7 +737,8 @@
 
       <div
         class="px-4 sm:px-6 py-3 sm:py-3.5 bg-slate-100 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-0">
-        <span class="text-[10px] sm:text-[11px] text-slate-500 text-center sm:text-left">Tersimpan ke database Turso</span>
+        <span class="text-[10px] sm:text-[11px] text-slate-500 text-center sm:text-left">Tersimpan ke Kolom J, K, L di
+          Sheet Master</span>
         <div class="flex space-x-2 w-full sm:w-auto">
           <button onclick="closeModal()" type="button"
             class="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 bg-white border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl hover:bg-slate-50 transition cursor-pointer text-center">
@@ -736,7 +753,6 @@
 
     </div>
   </div>
-
   <!-- MODAL REKAP KELUHAN (KHUSUS SPV) -->
   <div id="complaintModal"
     class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4 hidden">
@@ -871,7 +887,8 @@
 
       <div
         class="px-4 sm:px-6 py-3 bg-slate-100 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2">
-        <span class="text-[11px] text-slate-500 text-center sm:text-left">Tersimpan ke rekap <strong>Keluhan Layanan B4T - 2026</strong></span>
+        <span class="text-[11px] text-slate-500 text-center sm:text-left">Tersimpan ke sheet <strong>Keluhan</strong>
+          (Keluhan Layanan B4T - 2026)</span>
         <div class="flex space-x-2 w-full sm:w-auto">
           <button onclick="closeComplaintModal()" type="button"
             class="flex-1 sm:flex-none px-4 py-2 bg-white border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl hover:bg-slate-50 transition cursor-pointer">
@@ -885,7 +902,6 @@
       </div>
     </div>
   </div>
-
   <!-- TOAST NOTIFIKASI -->
   <div id="toastNotification"
     class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-sm bg-slate-900/90 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-2xl flex items-center justify-center sm:justify-start space-x-2 z-50 transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none">
@@ -901,42 +917,70 @@
     let currentViewMode = 'table';
     let activeKpiFilter = 'ALL';
     let currentEditingTicket = null;
+    let currentComplaintTicket = null;
 
     const AUTO_SYNC_MS = 2 * 60 * 1000;
     let autoSyncTimer = null;
-
-    function mapRowToTicket(row, idx) {
-      const waRaw = String(row.waRaw || row.wa || row.kontak || "").replace(/\D/g, "");
-      return {
-        rowNumber: row.rowNumber || idx + 1,
-        txNumber: row.txNumber || row.id || `TX-${idx + 1}`,
-        timestamp: row.timestamp || (row.created_at ? new Date(row.created_at).toLocaleString('id-ID') : "-"),
-        timeMs: row.timeMs || (row.created_at ? new Date(row.created_at).getTime() : 0),
-        sapaan: row.sapaan || "Bapak/Ibu",
-        nama: row.nama || "-",
-        instansi: row.instansi || "-",
-        wa: row.wa || row.kontak || "-",
-        waRaw: waRaw,
-        email: row.email || "-",
-        layanan: row.layanan || row.topik || "Umum",
-        pertanyaan: row.pertanyaan || row.pesan || "-",
-        assignedTo: row.assignedTo || row.assigned_to || "Belum Di-assign",
-        status: row.status || "Belum Di-assign",
-        catatanCS: row.catatanCS || row.catatan || "",
-        waktuRespon: row.waktuRespon || row.waktu_respon || ""
-      };
-    }
 
     function normalizeStatus(status, assignedTo) {
       const s = (status || "").toLowerCase().trim();
       const cs = (assignedTo || "").toLowerCase().trim();
       const isUnassigned = !cs || cs === "-" || cs.includes("belum");
 
-      if (s.includes("selesai") || s.includes("closed") || s.includes("done")) return "Selesai";
-      if (s.includes("proses") || s.includes("progress")) return "Diproses";
-      if (s.includes("tidak ditemukan") || s.includes("nomor salah") || s.includes("invalid")) return "Nomor Tidak Ditemukan";
-      if (isUnassigned || s.includes("assign") || s.includes("tugaskan")) return "Belum Di-assign";
+      if (s.includes("selesai") || s.includes("closed") || s.includes("done")) {
+        return "Selesai";
+      }
+      if (s.includes("proses") || s.includes("progress")) {
+        return "Diproses";
+      }
+      if (s.includes("tidak ditemukan") || s.includes("nomor salah") || s.includes("invalid")) {
+        return "Nomor Tidak Ditemukan";
+      }
+      if (isUnassigned || s.includes("assign") || s.includes("tugaskan")) {
+        return "Belum Di-assign";
+      }
       return "Menunggu";
+    }
+
+    function formatTicketTimestamp(value) {
+      if (!value) return "";
+      const date = new Date(String(value).replace(" ", "T"));
+      if (Number.isNaN(date.getTime())) return String(value);
+      return date.toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function mapTicketRow(row) {
+      const waRaw = String(row.wa || "").replace(/\D/g, "");
+      const ticketNumber = row.nomor_tiket || String(row.buku_tamu_id);
+      return {
+        ticketId: row.ticket_id,
+        bukuTamuId: row.buku_tamu_id,
+        rowNumber: row.buku_tamu_id,
+        txNumber: ticketNumber,
+        timestamp: formatTicketTimestamp(row.created_at),
+        timeMs: row.created_at ? new Date(String(row.created_at).replace(" ", "T")).getTime() : 0,
+        sapaan: "",
+        nama: row.nama || "",
+        instansi: row.instansi || "Perorangan",
+        wa: row.wa || "",
+        waRaw,
+        email: row.email || "",
+        layanan: row.topik || "",
+        pertanyaan: row.pesan || "",
+        assignedTo: row.petugas || "Belum Di-assign",
+        status: row.status || "Belum Di-assign",
+        catatanCS: row.catatan_internal || "",
+        detailLayanan: row.detail_layanan || "",
+        kodeBooking: row.kode_booking || "",
+        ambilSampel: row.ambil_sampel || "",
+        sumberInfo: row.sumber_info || ""
+      };
     }
 
     async function loadTicketsFromServer(isSilent = false) {
@@ -944,19 +988,30 @@
       if (refreshIcon && !isSilent) refreshIcon.classList.add("animate-spin");
 
       try {
-        const res = await fetch("/api/tiket");
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const rows = Array.isArray(data) ? data : (data.data || []);
-        allTickets = rows.map(mapRowToTicket);
+        const res = await fetch("/api/tiket", {
+          headers: { "Accept": "application/json" }
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+        }
+        const rows = await res.json();
+        allTickets = (rows || []).map(mapTicketRow);
 
         const now = new Date();
-        const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        const timeStr = now.toLocaleTimeString("id-ID", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
         document.getElementById("lastSyncTime").textContent = timeStr;
-        if (!isSilent) showToast("Data terbaru berhasil disinkronkan (" + timeStr + ")!");
         applyFilterAndRender();
+
+        if (!isSilent) {
+          showToast("Data terbaru berhasil disinkronkan (" + timeStr + ")!");
+        }
       } catch (err) {
-        if (!isSilent) alert("Gagal memuat data dari API /api/tiket: " + err.message);
+        if (!isSilent) {
+          alert("Gagal memuat data dari Turso: " + err.message);
+        }
       } finally {
         if (refreshIcon) refreshIcon.classList.remove("animate-spin");
       }
@@ -975,7 +1030,7 @@
     let pendingAccount = null;
 
     function selectAccount(name, role) {
-      pendingAccount = { name, role };
+      pendingAccount = {name, role};
       document.querySelectorAll(".user-card").forEach(c => {
         c.classList.remove("user-card-selected");
         c.querySelector(".dot").classList.add("hidden");
@@ -1146,7 +1201,13 @@
         activeKpiFilter = 'ALL';
       }
 
-      document.getElementById("btnResetFilter").classList.toggle("hidden", activeKpiFilter === 'ALL');
+      const btnReset = document.getElementById("btnResetFilter");
+      if (activeKpiFilter === 'ALL') {
+        btnReset.classList.add("hidden");
+      } else {
+        btnReset.classList.remove("hidden");
+      }
+
       applyFilterAndRender();
     }
 
@@ -1158,12 +1219,20 @@
       const filterStatus = document.getElementById("filterStatus").value;
       const filterAssignee = document.getElementById("filterAssignee").value;
 
-      let accessible = loggedInUser.role === "SPV"
-        ? [...allTickets]
-        : allTickets.filter(t => (t.assignedTo || "").toLowerCase().includes(loggedInUser.name.toLowerCase()));
+      let accessible = [];
+      if (loggedInUser.role === "SPV") {
+        accessible = [...allTickets];
+      } else {
+        const myName = loggedInUser.name.toLowerCase().trim();
+        accessible = allTickets.filter(t => {
+          const assigned = (t.assignedTo || "").toLowerCase().trim();
+          return assigned.includes(myName);
+        });
+      }
 
       const filtered = accessible.filter(t => {
         const currentTicketStatus = normalizeStatus(t.status, t.assignedTo);
+
         const matchSearch = !query ||
           t.nama.toLowerCase().includes(query) ||
           t.instansi.toLowerCase().includes(query) ||
@@ -1172,16 +1241,28 @@
           (t.waRaw && t.waRaw.includes(query));
 
         const matchLayanan = (filterLayanan === "ALL") || (t.layanan === filterLayanan);
-        const matchStatus = (filterStatus === "ALL") || (currentTicketStatus === filterStatus);
-        const matchAssignee = !(loggedInUser.role === "SPV" && filterAssignee !== "ALL") ||
-          (t.assignedTo || "").toLowerCase().includes(filterAssignee.toLowerCase());
+
+        let matchStatus = true;
+        if (filterStatus !== "ALL") {
+          matchStatus = (currentTicketStatus === filterStatus);
+        }
+
+        let matchAssignee = true;
+        if (loggedInUser.role === "SPV" && filterAssignee !== "ALL") {
+          const assigned = (t.assignedTo || "").toLowerCase();
+          matchAssignee = assigned.includes(filterAssignee.toLowerCase());
+        }
 
         return matchSearch && matchLayanan && matchStatus && matchAssignee;
       });
 
       window.lastFilteredTickets = filtered;
-      if (currentViewMode === 'table') renderTable(filtered);
-      else renderKanban(filtered);
+
+      if (currentViewMode === 'table') {
+        renderTable(filtered);
+      } else {
+        renderKanban(filtered);
+      }
 
       updateKPIView(accessible);
       updateCardHighlight();
@@ -1189,16 +1270,18 @@
 
     function exportDashboardToExcel() {
       if (!loggedInUser || loggedInUser.role !== "SPV") {
-        showToast("Fitur export hanya tersedia untuk SPV.");
+        showToast("Fitur export hanya tersedia untuk SPV.", "error");
         return;
       }
+
       if (typeof XLSX === "undefined") {
-        showToast("Library Excel belum siap, coba beberapa saat lagi.");
+        showToast("Library Excel belum siap, coba beberapa saat lagi.", "error");
         return;
       }
+
       const dataToExport = window.lastFilteredTickets || allTickets || [];
       if (dataToExport.length === 0) {
-        showToast("Tidak ada data tiket untuk di-export.");
+        showToast("Tidak ada data tiket untuk di-export.", "error");
         return;
       }
 
@@ -1220,12 +1303,24 @@
 
       const worksheet = XLSX.utils.json_to_sheet(rows);
       worksheet["!cols"] = [
-        { wch: 5 }, { wch: 16 }, { wch: 20 }, { wch: 10 }, { wch: 24 },
-        { wch: 26 }, { wch: 18 }, { wch: 16 }, { wch: 40 }, { wch: 16 },
-        { wch: 18 }, { wch: 32 }, { wch: 20 }
+        {wch: 5},  // No
+        {wch: 16}, // ID Tiket
+        {wch: 20}, // Waktu Masuk
+        {wch: 10}, // Sapaan
+        {wch: 24}, // Nama Tamu
+        {wch: 26}, // Instansi
+        {wch: 18}, // No. WhatsApp
+        {wch: 16}, // Layanan
+        {wch: 40}, // Pertanyaan
+        {wch: 16}, // Status
+        {wch: 18}, // Penanggung Jawab
+        {wch: 32}, // Catatan CS
+        {wch: 20}  // Waktu Respon
       ];
+
       const workbook = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(workbook, worksheet, "Dashboard Buku Tamu");
+
       const today = new Date().toISOString().slice(0, 10);
       const filename = `Dashboard-Buku-Tamu-SPV-${today}.xlsx`;
       XLSX.writeFile(workbook, filename);
@@ -1239,14 +1334,20 @@
       const cardSelesai = document.getElementById("kpiCardSelesai");
 
       [cardTotal, card2, cardDiproses, cardSelesai].forEach(card => {
-        card.classList.remove("kpi-card-active", "ring-2", "ring-indigo-600", "ring-amber-500", "ring-blue-500", "ring-emerald-500", "ring-rose-500", "ring-slate-400");
+        card.classList.remove("kpi-card-active", "ring-2", "ring-indigo-600", "ring-amber-500", "ring-blue-600", "ring-emerald-600", "ring-rose-500", "ring-slate-400");
       });
 
-      if (activeKpiFilter === 'ALL') cardTotal.classList.add("kpi-card-active", "ring-2", "ring-slate-400");
-      else if (activeKpiFilter === 'Belum Di-assign') card2.classList.add("kpi-card-active", "ring-2", "ring-rose-500");
-      else if (activeKpiFilter === 'Menunggu') card2.classList.add("kpi-card-active", "ring-2", "ring-amber-500");
-      else if (activeKpiFilter === 'Diproses') cardDiproses.classList.add("kpi-card-active", "ring-2", "ring-blue-500");
-      else if (activeKpiFilter === 'Selesai') cardSelesai.classList.add("kpi-card-active", "ring-2", "ring-emerald-500");
+      if (activeKpiFilter === 'ALL') {
+        cardTotal.classList.add("kpi-card-active", "ring-2", "ring-slate-400");
+      } else if (activeKpiFilter === 'Belum Di-assign') {
+        card2.classList.add("kpi-card-active", "ring-2", "ring-rose-500");
+      } else if (activeKpiFilter === 'Menunggu') {
+        card2.classList.add("kpi-card-active", "ring-2", "ring-amber-500");
+      } else if (activeKpiFilter === 'Diproses') {
+        cardDiproses.classList.add("kpi-card-active", "ring-2", "ring-blue-500");
+      } else if (activeKpiFilter === 'Selesai') {
+        cardSelesai.classList.add("kpi-card-active", "ring-2", "ring-emerald-500");
+      }
     }
 
     function renderTable(dataToRender) {
@@ -1274,6 +1375,7 @@
 
       dataToRender.forEach(t => {
         const normStatus = normalizeStatus(t.status, t.assignedTo);
+
         const tr = document.createElement("tr");
         tr.className = "hover:bg-slate-50/80 transition cursor-pointer";
         tr.onclick = (e) => {
@@ -1291,8 +1393,12 @@
             <div class="text-[11px] text-slate-500">${t.instansi}</div>
             <div class="mt-1 flex items-center space-x-1.5 no-modal">
               <span class="font-mono text-xs text-slate-700 font-semibold tracking-tight">${t.wa}</span>
-              <button onclick="copyWhatsAppNumber('${t.waRaw}', this, event)" type="button" title="Salin nomor WhatsApp"
-                class="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 transition text-[10px] font-semibold cursor-pointer active:scale-95 shadow-2xs">
+              <button
+                onclick="copyWhatsAppNumber('${t.waRaw}', this, event)"
+                type="button"
+                title="Salin nomor WhatsApp"
+                class="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-slate-100 hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 transition text-[10px] font-semibold cursor-pointer active:scale-95 shadow-2xs"
+              >
                 <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
                 <span>Salin</span>
               </button>
@@ -1302,21 +1408,32 @@
             <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-700 mb-1">${t.layanan}</span>
             <div class="text-xs text-slate-700 truncate" title="${t.pertanyaan}">${t.pertanyaan}</div>
           </td>
-          <td class="py-3.5 px-4">${getStatusBadgeHTML(normStatus, t)}</td>
-          <td class="py-3.5 px-4 no-modal">${getAssigneeHTML(t, 'table')}</td>
-          <td class="py-3.5 px-4 text-center no-modal">
-            <div class="flex flex-col items-stretch gap-1.5 min-w-[110px]">
-              <button onclick="openDetailModal('${t.txNumber}')" type="button"
-                class="px-3 py-1.5 bg-slate-100 hover:bg-indigo-50 text-indigo-700 font-semibold text-xs rounded-xl border border-slate-200 hover:border-indigo-300 transition cursor-pointer">
-                ${loggedInUser.role === 'SPV' ? 'Lihat Detail' : 'Detail / Respon'}
-              </button>
-              ${loggedInUser.role === 'SPV' ? `
-                <button onclick="openComplaintModal('${t.txNumber}', event)" type="button"
-                  class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs rounded-xl border border-rose-200 hover:border-rose-300 transition cursor-pointer">
-                  Rekap Keluhan
-                </button>` : ''}
-            </div>
+          <td class="py-3.5 px-4">
+            ${getStatusBadgeHTML(normStatus, t)}
           </td>
+          <td class="py-3.5 px-4 no-modal">
+            ${getAssigneeHTML(t, 'table')}
+          </td>
+          <td class="py-3.5 px-4 text-center no-modal">
+  <div class="flex flex-col items-stretch gap-1.5 min-w-[110px]">
+    <button
+      onclick="openDetailModal('${t.txNumber}')"
+      type="button"
+      class="px-3 py-1.5 bg-slate-100 hover:bg-indigo-50 text-indigo-700 font-semibold text-xs rounded-xl border border-slate-200 hover:border-indigo-300 transition cursor-pointer"
+    >
+      ${loggedInUser.role === 'SPV' ? 'Lihat Detail' : 'Detail / Respon'}
+    </button>
+    ${loggedInUser.role === 'SPV' ? `
+      <button
+        onclick="openComplaintModal('${t.txNumber}', event)"
+        type="button"
+        class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs rounded-xl border border-rose-200 hover:border-rose-300 transition cursor-pointer"
+      >
+        Rekap Keluhan
+      </button>
+    ` : ''}
+  </div>
+</td>
         `;
         tbody.appendChild(tr);
 
@@ -1327,6 +1444,7 @@
             if (e.target.closest('.no-modal')) return;
             openDetailModal(t.txNumber);
           };
+
           card.innerHTML = `
             <div class="flex items-center justify-between mb-1.5">
               <div class="flex items-center space-x-2">
@@ -1335,25 +1453,35 @@
               </div>
               <div>${getStatusBadgeHTML(normStatus, t)}</div>
             </div>
+
             <div class="mt-1">
               <h4 class="font-bold text-slate-900 text-sm leading-tight">${t.sapaan} ${t.nama}</h4>
               <p class="text-xs text-slate-500 mt-0.5">${t.instansi}</p>
             </div>
+
             <div class="mt-2 flex items-center justify-between bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200/70 no-modal">
               <span class="font-mono text-xs text-slate-700 font-semibold tracking-tight">${t.wa}</span>
-              <button onclick="copyWhatsAppNumber('${t.waRaw}', this, event)" type="button"
-                class="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 transition text-[11px] font-bold cursor-pointer active:scale-95 shadow-2xs">
+              <button
+                onclick="copyWhatsAppNumber('${t.waRaw}', this, event)"
+                type="button"
+                title="Salin nomor WhatsApp"
+                class="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 transition text-[11px] font-bold cursor-pointer active:scale-95 shadow-2xs"
+              >
                 <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
                 <span>Salin</span>
               </button>
             </div>
+
             <div class="mt-2 text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-100">
               <span class="inline-block px-1.5 py-0.2 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700 mb-1">${t.layanan}</span>
               <p class="text-slate-700 line-clamp-2 leading-relaxed">${t.pertanyaan}</p>
             </div>
+
             <div class="mt-2.5 flex items-center justify-between pt-2 border-t border-slate-100 no-modal">
-              <div class="text-xs flex-1 mr-2">${getAssigneeHTML(t, 'mobile')}</div>
-              <button onclick="openDetailModal('${t.txNumber}')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-xl border border-indigo-200 transition flex-shrink-0">
+              <div class="text-xs flex-1 mr-2">
+                ${getAssigneeHTML(t, 'mobile')}
+              </div>
+              <button class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-xl border border-indigo-200 transition flex-shrink-0">
                 Detail &rarr;
               </button>
             </div>
@@ -1367,20 +1495,23 @@
       const grid = document.getElementById("kanbanColumnsGrid");
       grid.innerHTML = "";
 
-      const columns = loggedInUser.role === 'SPV'
-        ? [
-          { title: 'Belum Di-assign', color: 'rose', statusKey: 'Belum Di-assign' },
-          { title: 'Menunggu Respon', color: 'amber', statusKey: 'Menunggu' },
-          { title: 'Sedang Diproses', color: 'blue', statusKey: 'Diproses' },
-          { title: 'Selesai Ditutup', color: 'emerald', statusKey: 'Selesai' },
-          { title: 'Nomor Tidak Ditemukan', color: 'purple', statusKey: 'Nomor Tidak Ditemukan' }
-        ]
-        : [
-          { title: 'Menunggu Respon', color: 'amber', statusKey: 'Menunggu' },
-          { title: 'Sedang Diproses', color: 'blue', statusKey: 'Diproses' },
-          { title: 'Selesai Ditutup', color: 'emerald', statusKey: 'Selesai' },
-          { title: 'Nomor Tidak Ditemukan', color: 'purple', statusKey: 'Nomor Tidak Ditemukan' }
+      let columns = [];
+      if (loggedInUser.role === 'SPV') {
+        columns = [
+          {title: 'Belum Di-assign', color: 'rose', statusKey: 'Belum Di-assign'},
+          {title: 'Menunggu Respon', color: 'amber', statusKey: 'Menunggu'},
+          {title: 'Sedang Diproses', color: 'blue', statusKey: 'Diproses'},
+          {title: 'Selesai Ditutup', color: 'emerald', statusKey: 'Selesai'},
+          {title: 'Nomor Tidak Ditemukan', color: 'purple', statusKey: 'Nomor Tidak Ditemukan'}
         ];
+      } else {
+        columns = [
+          {title: 'Menunggu Respon', color: 'amber', statusKey: 'Menunggu'},
+          {title: 'Sedang Diproses', color: 'blue', statusKey: 'Diproses'},
+          {title: 'Selesai Ditutup', color: 'emerald', statusKey: 'Selesai'},
+          {title: 'Nomor Tidak Ditemukan', color: 'purple', statusKey: 'Nomor Tidak Ditemukan'}
+        ];
+      }
 
       columns.forEach(col => {
         const colTickets = dataToRender.filter(t => normalizeStatus(t.status, t.assignedTo) === col.statusKey);
@@ -1393,7 +1524,9 @@
               <span class="w-2.5 h-2.5 rounded-full bg-${col.color}-500"></span>
               <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">${col.title}</h3>
             </div>
-            <span class="text-xs font-extrabold bg-white text-slate-700 px-2 py-0.5 rounded-full border border-slate-200 shadow-2xs">${colTickets.length}</span>
+            <span class="text-xs font-extrabold bg-white text-slate-700 px-2 py-0.5 rounded-full border border-slate-200 shadow-2xs">
+              ${colTickets.length}
+            </span>
           </div>
           <div class="space-y-3 overflow-y-auto flex-1 pr-1 kanban-card-container">
             ${colTickets.length === 0 ? `<div class="text-center py-8 text-slate-400 text-xs">Tidak ada tiket</div>` : ''}
@@ -1408,6 +1541,7 @@
             if (e.target.closest('.no-modal')) return;
             openDetailModal(t.txNumber);
           };
+
           card.innerHTML = `
             <div class="flex items-center justify-between mb-1.5">
               <span class="font-mono font-bold text-blue-600 text-[11px]">${t.txNumber}</span>
@@ -1415,27 +1549,51 @@
             </div>
             <h4 class="font-bold text-slate-900 text-xs leading-snug">${t.sapaan} ${t.nama}</h4>
             <p class="text-[11px] text-slate-500 truncate mb-1.5">${t.instansi}</p>
+
             <div class="flex items-center justify-between bg-slate-50 px-2 py-1 rounded-lg border border-slate-100 mb-2 no-modal">
               <span class="font-mono text-[11px] font-semibold text-slate-700">${t.wa}</span>
-              <button onclick="copyWhatsAppNumber('${t.waRaw}', this, event)" type="button"
-                class="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-white hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 transition text-[10px] font-semibold cursor-pointer active:scale-95 shadow-2xs">
+              <button
+                onclick="copyWhatsAppNumber('${t.waRaw}', this, event)"
+                type="button"
+                title="Salin nomor WhatsApp"
+                class="inline-flex items-center space-x-1 px-1.5 py-0.5 rounded bg-white hover:bg-emerald-50 text-slate-600 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300 transition text-[10px] font-semibold cursor-pointer active:scale-95 shadow-2xs"
+              >
                 <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
                 <span>Salin</span>
               </button>
             </div>
+
             <div class="bg-slate-50 p-2 rounded-lg border border-slate-100 mb-2 text-[11px]">
               <span class="font-semibold text-slate-700 block text-[10px] uppercase text-indigo-600">${t.layanan}</span>
               <span class="text-slate-600 block truncate font-medium">${t.pertanyaan}</span>
             </div>
-            <div class="pt-2 border-t border-slate-100 no-modal">${getAssigneeHTML(t, 'kanban')}</div>
+
+            <div class="pt-2 border-t border-slate-100 no-modal">
+              ${getAssigneeHTML(t, 'kanban')}
+            </div>
           `;
           container.appendChild(card);
         });
+
         grid.appendChild(colDiv);
       });
     }
 
     function getStatusBadgeHTML(status, t) {
+      if (!t) {
+        if (status === "Selesai") {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold badge-selesai"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>Selesai</span>`;
+        } else if (status === "Diproses") {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold badge-diproses"><span class="w-1.5 h-1.5 rounded-full bg-blue-500 mr-1.5"></span>Diproses</span>`;
+        } else if (status === "Nomor Tidak Ditemukan") {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold badge-invalid"><span class="w-1.5 h-1.5 rounded-full bg-purple-500 mr-1.5"></span>Nomor Tidak Ditemukan</span>`;
+        } else if (status === "Belum Di-assign") {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold badge-unassigned"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 mr-1.5"></span>Belum Di-assign</span>`;
+        } else {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold badge-menunggu"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5"></span>Menunggu Respon</span>`;
+        }
+      }
+
       let badgeStyle = "badge-menunggu";
       if (status === "Selesai") badgeStyle = "badge-selesai";
       else if (status === "Diproses") badgeStyle = "badge-diproses";
@@ -1443,99 +1601,136 @@
       else if (status === "Belum Di-assign") badgeStyle = "badge-unassigned";
 
       const isSpv = loggedInUser && loggedInUser.role === 'SPV';
+
       return `
         <div class="inline-block" onclick="event.stopPropagation()">
-          <select onchange="handleQuickStatusChange('${t.txNumber}', this.value, event)"
-            class="text-[11px] font-bold py-1 px-2 rounded-full border transition cursor-pointer outline-none shadow-2xs ${badgeStyle}">
-            ${isSpv ? `<option value="Belum Di-assign" ${status === 'Belum Di-assign' ? 'selected' : ''}>ðŸ”´ Belum Di-assign</option>` : ''}
-            <option value="Menunggu" ${status === 'Menunggu' ? 'selected' : ''}>ðŸŸ¡ Menunggu Respon</option>
-            <option value="Diproses" ${status === 'Diproses' ? 'selected' : ''}>ðŸ”µ Diproses</option>
-            <option value="Selesai" ${status === 'Selesai' ? 'selected' : ''}>ðŸŸ¢ Selesai</option>
-            <option value="Nomor Tidak Ditemukan" ${status === 'Nomor Tidak Ditemukan' ? 'selected' : ''}>ðŸŸ£ Nomor Tidak Ditemukan</option>
+          <select
+            onchange="handleQuickStatusChange('${t.txNumber}', this.value, event)"
+            class="text-[11px] font-bold py-1 px-2 rounded-full border transition cursor-pointer outline-none shadow-2xs ${badgeStyle}"
+            title="Klik untuk langsung mengubah status respon"
+          >
+            ${isSpv ? `<option value="Belum Di-assign" ${status === 'Belum Di-assign' ? 'selected' : ''}>🔴 Belum Di-assign</option>` : ''}
+            <option value="Menunggu" ${status === 'Menunggu' ? 'selected' : ''}>🟡 Menunggu Respon</option>
+            <option value="Diproses" ${status === 'Diproses' ? 'selected' : ''}>🔵 Diproses</option>
+            <option value="Selesai" ${status === 'Selesai' ? 'selected' : ''}>🟢 Selesai</option>
+            <option value="Nomor Tidak Ditemukan" ${status === 'Nomor Tidak Ditemukan' ? 'selected' : ''}>🟣 Nomor Tidak Ditemukan</option>
           </select>
         </div>
       `;
     }
 
-    async function patchTicketToApi(ticket, payload) {
-      const res = await fetch(`/api/tiket/${encodeURIComponent(ticket.txNumber)}`, {
+    async function updateTicketOnServer(txNumber, body) {
+      const res = await fetch(`/api/tiket/${encodeURIComponent(txNumber)}`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(body)
       });
       if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(errText || `HTTP ${res.status}`);
+        throw new Error(`HTTP ${res.status}: ${await res.text()}`);
       }
-      const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-      const syncEl = document.getElementById("lastSyncTime");
-      if (syncEl) syncEl.textContent = now;
+      return res.json();
     }
 
     async function handleQuickStatusChange(txNumber, newStatus, event) {
       if (event) event.stopPropagation();
+
       const ticket = allTickets.find(t => t.txNumber === txNumber);
       if (!ticket) return;
 
       const oldStatus = ticket.status;
       const oldAssignedTo = ticket.assignedTo;
       ticket.status = newStatus;
-      if (newStatus === "Belum Di-assign") ticket.assignedTo = "Belum Di-assign";
+
+      if (newStatus === "Belum Di-assign") {
+        ticket.assignedTo = "Belum Di-assign";
+      }
 
       showToast(`${txNumber} status diubah ke '${newStatus}'`);
       applyFilterAndRender();
 
       try {
-        await patchTicketToApi(ticket, {
+        await updateTicketOnServer(ticket.txNumber, {
           status: ticket.status,
-          assignedTo: ticket.assignedTo,
-          catatan: ticket.catatanCS || ""
+          petugas: ticket.assignedTo,
+          catatan_internal: ticket.catatanCS || ""
         });
+        const now = new Date().toLocaleTimeString("id-ID", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+        document.getElementById("lastSyncTime").textContent = now;
       } catch (err) {
         ticket.status = oldStatus;
         ticket.assignedTo = oldAssignedTo;
         applyFilterAndRender();
-        alert("Gagal menyimpan status: " + err.message);
+        alert("Gagal menyimpan status ke Turso: " + err.message);
       }
     }
 
-    function getAssigneeHTML(t) {
+    /**
+     * TAMPILAN PETUGAS / PENANGGUNG JAWAB:
+     * - Termasuk Sandy (SPV)
+     */
+    function getAssigneeHTML(t, context = 'table') {
       const isUnassigned = (t.assignedTo || "").includes("Belum Di-assign") || !t.assignedTo;
       const isSandy = (t.assignedTo || "").toLowerCase().includes("sandy");
 
+      // JIKA USER ADALAH CS BIASA -> TAMPILKAN STATIS
       if (!loggedInUser || loggedInUser.role !== 'SPV') {
-        if (isUnassigned) return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold badge-unassigned">âš ï¸ Belum Di-assign</span>`;
-        if (isSandy) {
-          return `<div class="flex items-center space-x-1.5">
-            <span class="w-6 h-6 rounded-full bg-indigo-600 text-white font-extrabold flex items-center justify-center text-[10px] shadow-xs flex-shrink-0">S</span>
-            <span class="text-xs font-bold text-indigo-900 truncate">Sandy (SPV)</span>
-          </div>`;
+        if (isUnassigned) {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold badge-unassigned">⚠️ Belum Di-assign</span>`;
         }
-        return `<div class="flex items-center space-x-1.5">
-          <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center text-[10px] border border-indigo-200 flex-shrink-0">${t.assignedTo.charAt(0)}</span>
-          <span class="text-xs font-bold text-slate-800 truncate">${t.assignedTo} (CS)</span>
-        </div>`;
+        if (isSandy) {
+          return `
+            <div class="flex items-center space-x-1.5">
+              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white font-extrabold flex items-center justify-center text-[10px] shadow-xs flex-shrink-0">
+                S
+              </span>
+              <span class="text-xs font-bold text-indigo-900 truncate">Sandy (SPV)</span>
+            </div>
+          `;
+        }
+        return `
+          <div class="flex items-center space-x-1.5">
+            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-extrabold flex items-center justify-center text-[10px] border border-indigo-200 flex-shrink-0">
+              ${t.assignedTo.charAt(0)}
+            </span>
+            <span class="text-xs font-bold text-slate-800 truncate">${t.assignedTo} (CS)</span>
+          </div>
+        `;
       }
 
+      // JIKA USER ADALAH SPV (SANDY) -> TAMPILKAN QUICK-INLINE DROPDOWN
       let currentVal = "Belum Di-assign";
       ["Sandy", "Akbar", "Lia", "Nurul", "Auliya"].forEach(name => {
-        if ((t.assignedTo || '').toLowerCase().includes(name.toLowerCase())) currentVal = name;
+        if ((t.assignedTo || '').toLowerCase().includes(name.toLowerCase())) {
+          currentVal = name;
+        }
       });
 
       let borderBgClass = "bg-indigo-50/70 border-indigo-200 text-indigo-900 hover:bg-indigo-100";
-      if (isUnassigned) borderBgClass = "bg-rose-50 border-rose-300 text-rose-800 hover:bg-rose-100";
-      else if (currentVal === "Sandy") borderBgClass = "bg-purple-50 border-purple-300 text-purple-900 hover:bg-purple-100";
+      if (isUnassigned) {
+        borderBgClass = "bg-rose-50 border-rose-300 text-rose-800 hover:bg-rose-100";
+      } else if (currentVal === "Sandy") {
+        borderBgClass = "bg-purple-50 border-purple-300 text-purple-900 hover:bg-purple-100";
+      }
 
       return `
         <div class="inline-flex items-center space-x-1.5 w-full max-w-[175px]" onclick="event.stopPropagation()">
-          <select onchange="handleQuickAssign('${t.txNumber}', this.value, event)"
-            class="text-[11px] font-bold py-1 px-2 rounded-lg border transition shadow-2xs outline-none cursor-pointer w-full ${borderBgClass}">
-            <option value="Belum Di-assign" ${currentVal === 'Belum Di-assign' ? 'selected' : ''}>ðŸ”´ Belum Di-assign</option>
-            <option value="Sandy" ${currentVal === 'Sandy' ? 'selected' : ''}>â­ Sandy (SPV)</option>
-            <option value="Akbar" ${currentVal === 'Akbar' ? 'selected' : ''}>ðŸ‘¤ Akbar (CS)</option>
-            <option value="Lia" ${currentVal === 'Lia' ? 'selected' : ''}>ðŸ‘¤ Lia (CS)</option>
-            <option value="Nurul" ${currentVal === 'Nurul' ? 'selected' : ''}>ðŸ‘¤ Nurul (CS)</option>
-            <option value="Auliya" ${currentVal === 'Auliya' ? 'selected' : ''}>ðŸ‘¤ Auliya (CS)</option>
+          <select
+            onchange="handleQuickAssign('${t.txNumber}', this.value, event)"
+            title="Klik untuk langsung menugaskan penanggung jawab"
+            class="text-[11px] font-bold py-1 px-2 rounded-lg border transition shadow-2xs outline-none cursor-pointer w-full ${borderBgClass}"
+          >
+            <option value="Belum Di-assign" ${currentVal === 'Belum Di-assign' ? 'selected' : ''}>🔴 Belum Di-assign</option>
+            <option value="Sandy" ${currentVal === 'Sandy' ? 'selected' : ''}>⭐ Sandy (SPV)</option>
+            <option value="Akbar" ${currentVal === 'Akbar' ? 'selected' : ''}>👤 Akbar (CS)</option>
+            <option value="Lia" ${currentVal === 'Lia' ? 'selected' : ''}>👤 Lia (CS)</option>
+            <option value="Nurul" ${currentVal === 'Nurul' ? 'selected' : ''}>👤 Nurul (CS)</option>
+            <option value="Auliya" ${currentVal === 'Auliya' ? 'selected' : ''}>👤 Auliya (CS)</option>
           </select>
         </div>
       `;
@@ -1543,33 +1738,48 @@
 
     async function handleQuickAssign(txNumber, newCS, event) {
       if (event) event.stopPropagation();
+
       const ticket = allTickets.find(t => t.txNumber === txNumber);
       if (!ticket) return;
 
       const oldCS = ticket.assignedTo;
+      const oldStatus = ticket.status;
       ticket.assignedTo = newCS;
+
       if (newCS !== "Belum Di-assign") {
-        if (!ticket.status || ticket.status === "Belum Di-assign") ticket.status = "Menunggu";
+        if (!ticket.status || ticket.status === "Belum Di-assign") {
+          ticket.status = "Menunggu";
+        }
       } else {
         ticket.status = "Belum Di-assign";
       }
 
-      if (newCS === "Belum Di-assign") showToast(`${txNumber} dikembalikan ke status 'Belum Di-assign'`);
-      else if (newCS === "Sandy") showToast(`${txNumber} diambil alih oleh Bu Sandy (SPV)`);
-      else showToast(`${txNumber} ditugaskan ke CS ${newCS} (Menunggu Respon)`);
+      if (newCS === "Belum Di-assign") {
+        showToast(`${txNumber} dikembalikan ke status 'Belum Di-assign'`);
+      } else if (newCS === "Sandy") {
+        showToast(`${txNumber} diambil alih oleh Bu Sandy (SPV)`);
+      } else {
+        showToast(`${txNumber} ditugaskan ke CS ${newCS} (Menunggu Respon)`);
+      }
 
       applyFilterAndRender();
 
       try {
-        await patchTicketToApi(ticket, {
-          assignedTo: ticket.assignedTo,
+        await updateTicketOnServer(ticket.txNumber, {
           status: ticket.status,
-          catatan: ticket.catatanCS || ""
+          petugas: ticket.assignedTo,
+          catatan_internal: ticket.catatanCS || ""
         });
+        const now = new Date().toLocaleTimeString("id-ID", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+        document.getElementById("lastSyncTime").textContent = now;
       } catch (err) {
-        alert("Gagal sinkronisasi quick-assign: " + err.message);
         ticket.assignedTo = oldCS;
+        ticket.status = oldStatus;
         applyFilterAndRender();
+        alert("Gagal menugaskan tiket ke Turso: " + err.message);
       }
     }
 
@@ -1577,6 +1787,7 @@
       const cardTotal = document.getElementById("kpiTotal");
       const cardTotalLabel = document.getElementById("kpiTotalLabel");
       const cardTotalSub = document.getElementById("kpiTotalSub");
+
       const card2 = document.getElementById("kpiCard2");
       const card2Label = document.getElementById("kpiCard2Label");
       const card2Val = document.getElementById("kpiCard2Val");
@@ -1587,6 +1798,7 @@
         cardTotal.textContent = allTickets.length;
         cardTotalLabel.textContent = "Total Tiket Masuk";
         cardTotalSub.textContent = "Semua antrean sistem";
+
         const unassignedCount = allTickets.filter(t => normalizeStatus(t.status, t.assignedTo) === "Belum Di-assign").length;
         card2Label.textContent = "Belum Di-assign";
         card2Label.className = "text-[10px] sm:text-xs font-semibold uppercase tracking-wider truncate text-rose-700";
@@ -1595,12 +1807,14 @@
         card2Sub.textContent = "Perlu penugasan SPV";
         card2Icon.className = "p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-rose-100 text-rose-700";
         card2.className = "bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-rose-200 shadow-2xs cursor-pointer transition transform hover:-translate-y-0.5 hover:shadow-md relative group select-none active:scale-[0.98]";
+
         document.getElementById("kpiDiproses").textContent = allTickets.filter(t => normalizeStatus(t.status, t.assignedTo) === "Diproses").length;
         document.getElementById("kpiSelesai").textContent = allTickets.filter(t => normalizeStatus(t.status, t.assignedTo) === "Selesai").length;
       } else {
         cardTotal.textContent = baseData.length;
         cardTotalLabel.textContent = `Total Tiket (${loggedInUser.name})`;
         cardTotalSub.textContent = "Tiket ditugaskan ke Anda";
+
         const waitingCount = baseData.filter(t => normalizeStatus(t.status, t.assignedTo) === "Menunggu").length;
         card2Label.textContent = "Menunggu Respon";
         card2Label.className = "text-[10px] sm:text-xs font-semibold uppercase tracking-wider truncate text-amber-700";
@@ -1609,6 +1823,7 @@
         card2Sub.textContent = "Tugas Anda hari ini";
         card2Icon.className = "p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-amber-100 text-amber-700";
         card2.className = "bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-amber-200 shadow-2xs cursor-pointer transition transform hover:-translate-y-0.5 hover:shadow-md relative group select-none active:scale-[0.98]";
+
         document.getElementById("kpiDiproses").textContent = baseData.filter(t => normalizeStatus(t.status, t.assignedTo) === "Diproses").length;
         document.getElementById("kpiSelesai").textContent = baseData.filter(t => normalizeStatus(t.status, t.assignedTo) === "Selesai").length;
       }
@@ -1617,14 +1832,17 @@
     function openDetailModal(txNumber) {
       const ticket = allTickets.find(t => t.txNumber === txNumber);
       if (!ticket) return;
+
       currentEditingTicket = ticket;
 
       document.getElementById("modalTxNumber").textContent = ticket.txNumber;
       document.getElementById("modalCustomerName").textContent = `${ticket.sapaan} ${ticket.nama}`;
       document.getElementById("modalInstansi").textContent = ticket.instansi;
+
       const modalWASpan = document.getElementById("modalWA");
       modalWASpan.textContent = ticket.wa;
       modalWASpan.dataset.raw = ticket.waRaw;
+
       document.getElementById("modalEmail").textContent = ticket.email;
       document.getElementById("modalTimestamp").textContent = ticket.timestamp;
       document.getElementById("modalLayanan").textContent = ticket.layanan;
@@ -1638,7 +1856,9 @@
         spvSection.classList.remove("hidden");
         let assignedVal = "Belum Di-assign";
         ["Sandy", "Akbar", "Lia", "Nurul", "Auliya"].forEach(name => {
-          if ((ticket.assignedTo || '').toLowerCase().includes(name.toLowerCase())) assignedVal = name;
+          if ((ticket.assignedTo || '').toLowerCase().includes(name.toLowerCase())) {
+            assignedVal = name;
+          }
         });
         spvSelect.value = assignedVal;
         csNameDisplay.value = ticket.assignedTo && !ticket.assignedTo.includes('Belum') ? ticket.assignedTo : 'Belum Ada';
@@ -1662,7 +1882,9 @@
         csNameDisplay.value = "Belum Ada";
       } else {
         csNameDisplay.value = spvSelect.value === "Sandy" ? "Sandy (SPV)" : `${spvSelect.value} (CS)`;
-        if (statusSelect.value === "Belum Di-assign") statusSelect.value = "Menunggu";
+        if (statusSelect.value === "Belum Di-assign") {
+          statusSelect.value = "Menunggu";
+        }
       }
     }
 
@@ -1676,35 +1898,51 @@
       const statusSelect = document.getElementById("modalStatusSelect");
       const nama = currentEditingTicket ? currentEditingTicket.nama : 'Pelanggan';
 
-      if (type === 'sapaan') textarea.value = `Selamat pagi/siang Bapak/Ibu ${nama}. Menindaklanjuti permohonan melalui formulir WA B4T...`;
-      else if (type === 'sampel') textarea.value = `Telah diinfokan kepada pemohon terkait syarat dimensi sampel uji dan jam loket penerimaan sampel BBSPJIBBT (Senin-Jumat 08.00 - 15.00 WIB).`;
-      else if (type === 'tarif') textarea.value = `Rincian estimasi biaya pengujian dan nomor Virtual Account (VA) telah diinformasikan kepada pemohon via WhatsApp.`;
+      if (type === 'sapaan') {
+        textarea.value = `Selamat pagi/siang Bapak/Ibu ${nama}. Menindaklanjuti permohonan melalui formulir WA B4T...`;
+      } else if (type === 'sampel') {
+        textarea.value = `Telah diinfokan kepada pemohon terkait syarat dimensi sampel uji dan jam loket penerimaan sampel BBSPJIBBT (Senin-Jumat 08.00 - 15.00 WIB).`;
+      } else if (type === 'tarif') {
+        textarea.value = `Rincian estimasi biaya pengujian dan nomor Virtual Account (VA) telah diinformasikan kepada pemohon via WhatsApp.`;
+      }
 
-      if (statusSelect.value === "Menunggu" || statusSelect.value === "Belum Di-assign") statusSelect.value = "Diproses";
+      if (statusSelect.value === "Menunggu" || statusSelect.value === "Belum Di-assign") {
+        statusSelect.value = "Diproses";
+      }
     }
 
     async function saveModalChanges() {
       if (!currentEditingTicket) return;
+
       const btnSave = document.getElementById("btnModalSave");
       btnSave.disabled = true;
-      btnSave.innerHTML = `<span>Menyimpan...</span>`;
+      btnSave.innerHTML = `<span>Menyimpan ke Turso...</span>`;
 
       const payload = {
+        txNumber: currentEditingTicket.txNumber,
+        rowNumber: currentEditingTicket.rowNumber,
         status: document.getElementById("modalStatusSelect").value,
-        catatan: document.getElementById("modalCatatanCS").value
+        catatanCS: document.getElementById("modalCatatanCS").value
       };
+
       if (loggedInUser.role === "SPV") {
         payload.assignedTo = document.getElementById("modalSpvAssigneeSelect").value;
-        if (payload.assignedTo !== "Belum Di-assign" && payload.status === "Belum Di-assign") payload.status = "Menunggu";
+        if (payload.assignedTo !== "Belum Di-assign" && payload.status === "Belum Di-assign") {
+          payload.status = "Menunggu";
+        }
       }
 
       try {
-        await patchTicketToApi(currentEditingTicket, payload);
-        showToast("Sukses: Perubahan tersimpan ke Turso!");
+        await updateTicketOnServer(currentEditingTicket.txNumber, {
+          status: payload.status,
+          petugas: payload.assignedTo,
+          catatan_internal: payload.catatanCS
+        });
+        showToast("Sukses: Data langsung ter-update di Turso!");
         closeModal();
-        loadTicketsFromServer(true);
+        await loadTicketsFromServer(true);
       } catch (err) {
-        alert("Gagal menyimpan: " + err.message);
+        alert("Gagal menyimpan ke Turso: " + err.message);
       } finally {
         btnSave.disabled = false;
         btnSave.innerHTML = `<span>Simpan Perubahan</span>`;
@@ -1714,12 +1952,16 @@
     function copyWhatsAppNumber(rawNumber, btnElement, event) {
       if (event) event.stopPropagation();
       if (!rawNumber) return;
+
       navigator.clipboard.writeText(rawNumber).then(() => {
         showToast(`Disalin ke clipboard: +${rawNumber}`);
         if (btnElement) {
           const originalHTML = btnElement.innerHTML;
-          btnElement.innerHTML = `<svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span class="text-emerald-700 font-bold">Tersalin!</span>`;
-          setTimeout(() => { btnElement.innerHTML = originalHTML; }, 1500);
+          btnElement.innerHTML = `
+            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span class="text-emerald-700 font-bold">Tersalin!</span>
+          `;
+          setTimeout(() => {btnElement.innerHTML = originalHTML;}, 1500);
         }
       });
     }
@@ -1728,84 +1970,100 @@
       const toast = document.getElementById("toastNotification");
       document.getElementById("toastMessage").textContent = msg;
       toast.classList.remove("translate-y-20", "opacity-0");
-      setTimeout(() => { toast.classList.add("translate-y-20", "opacity-0"); }, 2400);
+      setTimeout(() => {toast.classList.add("translate-y-20", "opacity-0");}, 2400);
     }
 
     function openComplaintModal(txNumber, event) {
-      if (event) event.stopPropagation();
-      const ticket = allTickets.find(t => t.txNumber === txNumber);
-      if (!ticket) return;
+  if (event) event.stopPropagation();
+  const ticket = allTickets.find(t => t.txNumber === txNumber);
+  if (!ticket) return;
+      currentComplaintTicket = ticket;
 
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, '0');
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const yyyy = now.getFullYear();
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const yyyy = now.getFullYear();
 
-      document.getElementById("compTanggalMasuk").value = `${dd}/${mm}/${yyyy}`;
-      document.getElementById("compNoPelanggan").value = ticket.waRaw || ticket.wa || "";
-      document.getElementById("compPelanggan").value = ticket.instansi ? `${ticket.instansi} (${ticket.nama})` : (ticket.nama || "");
-      document.getElementById("compPengaduan").value = ticket.pertanyaan || "";
-      document.getElementById("compBagian").value = "";
-      document.getElementById("compTingkatRisiko").value = "Rendah";
-      document.getElementById("compDeadline").value = "1 Jam";
-      document.getElementById("compRootCause").value = "";
-      document.getElementById("compRekomendasi").value = "";
-      document.getElementById("compResponPelanggan").value = "";
-      document.getElementById("compStatus").value = "Ongoing";
-      document.getElementById("compTanggalSelesai").value = "";
-      document.getElementById("compSumberData").value = `Dari Buku Tamu (${ticket.txNumber})`;
-      document.getElementById("complaintModal").classList.remove("hidden");
+  document.getElementById("compTanggalMasuk").value = `${dd}/${mm}/${yyyy}`;
+  document.getElementById("compNoPelanggan").value = ticket.waRaw || ticket.wa || "";
+  document.getElementById("compPelanggan").value = ticket.instansi
+    ? `${ticket.instansi} (${ticket.nama})`
+    : (ticket.nama || "");
+  document.getElementById("compPengaduan").value = ticket.pertanyaan || "";
+  document.getElementById("compBagian").value = "";
+  document.getElementById("compTingkatRisiko").value = "Rendah";
+  document.getElementById("compDeadline").value = "1 Jam";
+  document.getElementById("compRootCause").value = "";
+  document.getElementById("compRekomendasi").value = "";
+  document.getElementById("compResponPelanggan").value = "";
+  document.getElementById("compStatus").value = "Ongoing";
+  document.getElementById("compTanggalSelesai").value = "";
+  document.getElementById("compSumberData").value = `Dari Buku Tamu (${ticket.txNumber})`;
+
+  document.getElementById("complaintModal").classList.remove("hidden");
+}
+
+function closeComplaintModal() {
+  document.getElementById("complaintModal").classList.add("hidden");
+}
+
+function onRiskLevelChange() {
+  const risk = document.getElementById("compTingkatRisiko").value;
+  const deadlineInput = document.getElementById("compDeadline");
+  const mapping = {
+    "Rendah": "1 Jam",
+    "Sedang_Express": "2 Hari",
+    "Sedang": "5 Hari",
+    "Tinggi": "14 Hari"
+  };
+  deadlineInput.value = mapping[risk] || "";
+}
+
+async function submitComplaint(event) {
+  event.preventDefault();
+  const btn = document.getElementById("btnSaveComplaint");
+  btn.disabled = true;
+  btn.textContent = "Menyimpan...";
+
+  const payload = {
+    bukuTamuId: currentComplaintTicket ? currentComplaintTicket.bukuTamuId : null,
+    tanggalMasuk: document.getElementById("compTanggalMasuk").value,
+    bagian: document.getElementById("compBagian").value,
+    noPelanggan: document.getElementById("compNoPelanggan").value,
+    pengaduan: document.getElementById("compPengaduan").value,
+    pelanggan: document.getElementById("compPelanggan").value,
+    tingkatRisiko: document.getElementById("compTingkatRisiko").value,
+    rootCause: document.getElementById("compRootCause").value,
+    rekomendasi: document.getElementById("compRekomendasi").value,
+    deadline: document.getElementById("compDeadline").value,
+    responPelanggan: document.getElementById("compResponPelanggan").value,
+    status: document.getElementById("compStatus").value,
+    tanggalSelesai: document.getElementById("compTanggalSelesai").value,
+    sumberData: document.getElementById("compSumberData").value
+  };
+
+  try {
+    const res = await fetch("/api/keluhan", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}: ${await res.text()}`);
     }
-
-    function closeComplaintModal() {
-      document.getElementById("complaintModal").classList.add("hidden");
-    }
-
-    function onRiskLevelChange() {
-      const risk = document.getElementById("compTingkatRisiko").value;
-      const mapping = { "Rendah": "1 Jam", "Sedang_Express": "2 Hari", "Sedang": "5 Hari", "Tinggi": "14 Hari" };
-      document.getElementById("compDeadline").value = mapping[risk] || "";
-    }
-
-    async function submitComplaint(event) {
-      event.preventDefault();
-      const btn = document.getElementById("btnSaveComplaint");
-      btn.disabled = true;
-      btn.textContent = "Menyimpan...";
-
-      const payload = {
-        tanggalMasuk: document.getElementById("compTanggalMasuk").value,
-        bagian: document.getElementById("compBagian").value,
-        noPelanggan: document.getElementById("compNoPelanggan").value,
-        pengaduan: document.getElementById("compPengaduan").value,
-        pelanggan: document.getElementById("compPelanggan").value,
-        tingkatRisiko: document.getElementById("compTingkatRisiko").value,
-        rootCause: document.getElementById("compRootCause").value,
-        rekomendasi: document.getElementById("compRekomendasi").value,
-        deadline: document.getElementById("compDeadline").value,
-        responPelanggan: document.getElementById("compResponPelanggan").value,
-        status: document.getElementById("compStatus").value,
-        tanggalSelesai: document.getElementById("compTanggalSelesai").value,
-        sumberData: document.getElementById("compSumberData").value
-      };
-
-      try {
-        const res = await fetch("/api/keluhan", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error(`Endpoint /api/keluhan belum tersedia (HTTP ${res.status})`);
-        const resp = await res.json();
-        showToast(`Berhasil! Nomor keluhan: ${resp.noKeluhan || "tersimpan"}`);
-        closeComplaintModal();
-      } catch (err) {
-        alert("Gagal menyimpan keluhan: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Simpan Keluhan";
-      }
-    }
+    const result = await res.json();
+    showToast(`Berhasil! Nomor keluhan: ${result.noKeluhan}`);
+    closeComplaintModal();
+  } catch (err) {
+    alert("Gagal menyimpan keluhan ke Turso: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Simpan Keluhan";
+  }
+}
   </script>
 </body>
 

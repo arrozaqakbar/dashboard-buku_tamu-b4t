@@ -4,54 +4,38 @@ export default async function handler(req, res) {
   setCors(res);
   if (req.method === "OPTIONS") return res.status(200).end();
 
-  try {
-    if (req.method === "GET") {
-      const { status, topik } = req.query;
-      let sql = "SELECT * FROM tiket_dashboard WHERE 1=1";
-      const args = [];
-
-      if (status) {
-        sql += " AND status = ?";
-        args.push(status);
-      }
-      if (topik) {
-        sql += " AND topik = ?";
-        args.push(topik);
-      }
-      sql += " ORDER BY created_at DESC";
-
-      const result = await turso.execute({ sql, args });
-      return res.status(200).json(result.rows);
-    }
-
-    if (req.method === "POST") {
-      const { nama, instansi, topik, pesan, kontak } = req.body || {};
-      if (!nama || !pesan) {
-        return res.status(400).json({ error: "Field 'nama' dan 'pesan' wajib diisi" });
-      }
-
-      const now = new Date();
-      const yy = String(now.getFullYear()).slice(-2);
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const prefix = `TX-${yy}-${mm}-`;
-
-      const countRes = await turso.execute({
-        sql: "SELECT COUNT(*) AS total FROM tiket_dashboard WHERE id LIKE ?",
-        args: [`${prefix}%`],
-      });
-      const nextNum = String(Number(countRes.rows[0]?.total || 0) + 1).padStart(2, "0");
-      const id = `${prefix}${nextNum}`;
-
-      await turso.execute({
-        sql: `INSERT INTO tiket_dashboard (id, nama, instansi, topik, pesan, kontak, status)
-              VALUES (?, ?, ?, ?, ?, ?, 'Baru')`,
-        args: [id, nama, instansi || "", topik || "Umum", pesan, kontak || ""],
-      });
-
-      return res.status(201).json({ id, status: "Baru" });
-    }
-
+  if (req.method !== "GET") {
     return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  try {
+    const result = await turso.execute(`
+      SELECT
+        td.id AS ticket_id,
+        td.buku_tamu_id,
+        td.nomor_tiket,
+        td.status,
+        td.petugas,
+        td.catatan_internal,
+        td.updated_at,
+        td.selesai_at,
+        bt.created_at,
+        bt.nama,
+        bt.wa,
+        bt.instansi,
+        bt.topik,
+        bt.detail_layanan,
+        bt.kode_booking,
+        bt.ambil_sampel,
+        bt.pesan,
+        bt.email,
+        bt.sumber_info
+      FROM tiket_dashboard td
+      JOIN buku_tamu bt ON bt.id = td.buku_tamu_id
+      ORDER BY bt.created_at DESC, td.id DESC
+    `);
+
+    return res.status(200).json(result.rows);
   } catch (err) {
     console.error(err);
     return res.status(500).json({ error: err.message });

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Buku Tamu & Tiket - BBSPJIBBT (B4T)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f4c81;
+      --primary-hover: #0a365c;
+      --new: #2563eb;
+      --proc: #d97706;
+      --done: #16a34a;
+      --danger: #dc2626;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; }
+    .brand p { font-size: 0.78rem; opacity: 0.85; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .role-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,0.15);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .role-switch button {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .role-switch button.active { background: #fff; color: var(--primary); }
+
+    /* Main Layout */
+    main { max-width: 1320px; margin: 0 auto; padding: 20px; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    input, select, textarea {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 4px 8px; font-size: 0.75rem; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat-card {
+      background: var(--surface);
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .stat-card .label { font-size: 0.78rem; color: var(--muted); }
+    .stat-card .val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+
+    /* Kanban */
+    .kanban { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 900px) { .kanban { grid-template-columns: 1fr; } }
+    .col {
+      background: #e2e8f0;
+      border-radius: var(--radius);
+      padding: 12px;
+      min-height: 360px;
+    }
+    .col-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .bg-new { background: var(--new); }
+    .bg-proc { background: var(--proc); }
+    .bg-done { background: var(--done); }
+
+    .card {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .ticket-id { font-family: monospace; font-size: 0.78rem; font-weight: 700; color: var(--primary); }
+    .topic-tag {
+      font-size: 0.7rem;
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .card-title { font-weight: 600; font-size: 0.92rem; }
+    .card-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .card-msg { font-size: 0.82rem; color: #334155; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-actions { display: flex; gap: 6px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 8px; }
+
+    /* Table */
+    .table-wrap { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; font-weight: 600; color: var(--muted); font-size: 0.8rem; }
+
+    /* Forms */
+    .form-grid {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 20px;
+      max-width: 600px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 500px;
+      width: 100%;
+      padding: 20px;
+    }
+    .modal h3 { margin-bottom: 12px; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      display: none;
+      z-index: 100;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Dashboard Buku Tamu & Tiket Layanan</h1>
+    <p>Subtim Humas dan Pemasaran Â· BBSPJIBBT (B4T) Bandung</p>
+  </div>
+  <div class="header-actions">
+    <div class="role-switch" title="Pilih tampilan akses">
+      <button id="roleCsBtn" class="active" onclick="setRole('CS')">CS</button>
+      <button id="roleSpvBtn" onclick="setRole('SPV')">SPV</button>
+    </div>
+    <button class="btn btn-outline" style="background:#fff;" onclick="refreshAll()">Muat Ulang</button>
+  </div>
+</header>
+
+<main>
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card"><div class="label">Total Tiket</div><div class="val" id="statTotal">0</div></div>
+    <div class="stat-card"><div class="label">Baru</div><div class="val" id="statBaru" style="color:var(--new)">0</div></div>
+    <div class="stat-card"><div class="label">Diproses</div><div class="val" id="statProses" style="color:var(--proc)">0</div></div>
+    <div class="stat-card"><div class="label">Selesai</div><div class="val" id="statSelesai" style="color:var(--done)">0</div></div>
+    <div class="stat-card"><div class="label">Total Buku Tamu</div><div class="val" id="statTamu">0</div></div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="kanban" onclick="switchTab('kanban')">Kanban Tiket</button>
+    <button class="tab-btn" data-tab="tamu" onclick="switchTab('tamu')">Daftar Buku Tamu</button>
+    <button class="tab-btn" data-tab="inputTiket" onclick="switchTab('inputTiket')">+ Buat Tiket</button>
+    <button class="tab-btn" data-tab="inputTamu" onclick="switchTab('inputTamu')">+ Isi Buku Tamu</button>
+  </div>
+
+  <!-- Tab 1: Kanban -->
+  <section id="tab-kanban">
+    <div class="toolbar">
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Cari ID, nama, atau pesan..." oninput="renderKanban()" />
+        <select id="topicFilter" onchange="renderKanban()">
+          <option value="">Semua Topik</option>
+          <option value="Pengujian">Pengujian</option>
+          <option value="Kalibrasi">Kalibrasi</option>
+          <option value="Sertifikasi">Sertifikasi</option>
+          <option value="Pelatihan">Pelatihan</option>
+          <option value="Umum">Umum</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="switchTab('inputTiket')">+ Tiket Baru</button>
+    </div>
+
+    <div class="kanban">
+      <div class="col">
+        <div class="col-header"><span>Baru</span><span class="badge bg-new" id="countBaru">0</span></div>
+        <div id="colBaru"></div>
+      </div>
+      <div class="col">
+        <div class="col-header"><span>Diproses</span><span class="badge bg-proc" id="countProses">0</span></div>
+        <div id="colProses"></div>
+      </div>
+      <div class="col">
+        <div class="col-header"><span>Selesai</span><span class="badge bg-done" id="countSelesai">0</span></div>
+        <div id="colSelesai"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 2: Buku Tamu -->
+  <section id="tab-tamu" class="hidden">
+    <div class="toolbar">
+      <strong>Riwayat Kunjungan Buku Tamu</strong>
+      <button class="btn btn-primary" onclick="switchTab('inputTamu')">+ Tambah Tamu</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Instansi</th>
+            <th>Keperluan</th>
+            <th>Kontak</th>
+            <th>Waktu</th>
+          </tr>
+        </thead>
+        <tbody id="tamuTableBody">
+          <tr><td colspan="5" style="text-align:center;color:var(--muted);">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Tab 3: Input Tiket -->
+  <section id="tab-inputTiket" class="hidden">
+    <div class="form-grid">
+      <h2 style="font-size:1.05rem;margin-bottom:14px;">Buat Tiket Layanan Baru</h2>
+      <form id="formTiket" onsubmit="submitTiket(event)">
+        <div class="form-group">
+          <label>Nama Pelanggan *</label>
+          <input type="text" name="nama" required placeholder="Nama lengkap" />
+        </div>
+        <div class="form-group">
+          <label>Instansi / Perusahaan</label>
+          <input type="text" name="instansi" placeholder="Nama instansi" />
+        </div>
+        <div class="form-group">
+          <label>Kontak (WA / Email)</label>
+          <input type="text" name="kontak" placeholder="08xx / email@contoh.com" />
+        </div>
+        <div class="form-group">
+          <label>Topik Layanan</label>
+          <select name="topik">
+            <option value="Pengujian">Pengujian</option>
+            <option value="Kalibrasi">Kalibrasi</option>
+            <option value="Sertifikasi">Sertifikasi</option>
+            <option value="Pelatihan">Pelatihan</option>
+            <option value="Umum">Umum</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Pesan / Permintaan *</label>
+          <textarea name="pesan" rows="4" required placeholder="Tuliskan detail permintaan pelanggan..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan Tiket</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Tab 4: Input Buku Tamu -->
+  <section id="tab-inputTamu" class="hidden">
+    <div class="form-grid">
+      <h2 style="font-size:1.05rem;margin-bottom:14px;">Formulir Buku Tamu</h2>
+      <form id="formTamu" onsubmit="submitTamu(event)">
+        <div class="form-group">
+          <label>Nama Tamu *</label>
+          <input type="text" name="nama" required placeholder="Nama lengkap" />
+        </div>
+        <div class="form-group">
+          <label>Instansi / Asal</label>
+          <input type="text" name="instansi" placeholder="Nama instansi" />
+        </div>
+        <div class="form-group">
+          <label>Kontak (WA / Email)</label>
+          <input type="text" name="kontak" placeholder="08xx / email@contoh.com" />
+        </div>
+        <div class="form-group">
+          <label>Keperluan *</label>
+          <textarea name="keperluan" rows="3" required placeholder="Keperluan kunjungan..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan Buku Tamu</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Detail / Edit Catatan -->
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal">
+    <h3 id="modalTitle">Detail Tiket</h3>
+    <div id="modalBody" style="font-size:0.86rem;margin-bottom:14px;line-height:1.5;"></div>
+    <div class="form-group">
+      <label>Catatan Tindak Lanjut</label>
+      <textarea id="modalCatatan" rows="3" placeholder="Tambahkan catatan internal..."></textarea>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal()">Tutup</button>
+      <button class="btn btn-primary" onclick="saveCatatan()">Simpan Catatan</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let state = {
+    role: 'CS',
+    tiket: [],
+    tamu: [],
+    selectedId: null
+  };
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 2800);
+  }
+
+  function setRole(role) {
+    state.role = role;
+    document.getElementById('roleCsBtn').classList.toggle('active', role === 'CS');
+    document.getElementById('roleSpvBtn').classList.toggle('active', role === 'SPV');
+    renderKanban();
+    showToast(`Mode tampilan: ${role}`);
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    ['kanban', 'tamu', 'inputTiket', 'inputTamu'].forEach(t => {
+      document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+    });
+  }
+
+  async function fetchTiket() {
+    try {
+      const res = await fetch('/api/tiket');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      state.tiket = await res.json();
+      renderKanban();
+    } catch (err) {
+      showToast(`Gagal memuat tiket: ${err.message}`);
+    }
+  }
+
+  async function fetchTamu() {
+    try {
+      const res = await fetch('/api/buku-tamu');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      state.tamu = await res.json();
+      renderTamu();
+    } catch (err) {
+      showToast(`Gagal memuat buku tamu: ${err.message}`);
+    }
+  }
+
+  function refreshAll() {
+    fetchTiket();
+    fetchTamu();
+    showToast('Data diperbarui');
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>"']/g, s => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[s]));
+  }
+
+  function renderKanban() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const topik = document.getElementById('topicFilter').value;
+
+    const filtered = state.tiket.filter(t => {
+      const matchTopik = !topik || (t.topik || '') === topik;
+      const hay = `${t.id} ${t.nama} ${t.instansi} ${t.pesan}`.toLowerCase();
+      return matchTopik && (!q || hay.includes(q));
+    });
+
+    const cols = { Baru: [], Diproses: [], Selesai: [] };
+    filtered.forEach(t => {
+      const s = cols[t.status] ? t.status : 'Baru';
+      cols[s].push(t);
+    });
+
+    document.getElementById('statTotal').textContent = state.tiket.length;
+    document.getElementById('statBaru').textContent = state.tiket.filter(t => (t.status || 'Baru') === 'Baru').length;
+    document.getElementById('statProses').textContent = state.tiket.filter(t => t.status === 'Diproses').length;
+    document.getElementById('statSelesai').textContent = state.tiket.filter(t => t.status === 'Selesai').length;
+
+    ['Baru', 'Diproses', 'Selesai'].forEach(status => {
+      const key = status === 'Baru' ? 'Baru' : status === 'Diproses' ? 'Proses' : 'Selesai';
+      document.getElementById(`count${key}`).textContent = cols[status].length;
+      const container = document.getElementById(`col${key}`);
+      if (cols[status].length === 0) {
+        container.innerHTML = `<div style="font-size:0.8rem;color:var(--muted);text-align:center;padding:18px 0;">Tidak ada tiket</div>`;
+        return;
+      }
+      container.innerHTML = cols[status].map(t => `
+        <div class="card">
+          <div class="card-top">
+            <span class="ticket-id">${esc(t.id)}</span>
+            <span class="topic-tag">${esc(t.topik || 'Umum')}</span>
+          </div>
+          <div class="card-title">${esc(t.nama)}</div>
+          <div class="card-sub">${esc(t.instansi || '-')}${t.kontak ? ' Â· ' + esc(t.kontak) : ''}</div>
+          <div class="card-msg">${esc(t.pesan)}</div>
+          <div class="card-actions">
+            ${status !== 'Baru' ? `<button class="btn btn-outline btn-sm" onclick="updateStatus('${esc(t.id)}','Baru')">Baru</button>` : ''}
+            ${status !== 'Diproses' ? `<button class="btn btn-outline btn-sm" onclick="updateStatus('${esc(t.id)}','Diproses')">Proses</button>` : ''}
+            ${status !== 'Selesai' ? `<button class="btn btn-outline btn-sm" onclick="updateStatus('${esc(t.id)}','Selesai')">Selesai</button>` : ''}
+            <button class="btn btn-primary btn-sm" onclick="openModal('${esc(t.id)}')">Detail</button>
+            ${state.role === 'SPV' ? `<button class="btn btn-danger btn-sm" onclick="deleteTiket('${esc(t.id)}')">Hapus</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    });
+  }
+
+  function renderTamu() {
+    document.getElementById('statTamu').textContent = state.tamu.length;
+    const tbody = document.getElementById('tamuTableBody');
+    if (state.tamu.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);">Belum ada data buku tamu</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = state.tamu.map(row => `
+      <tr>
+        <td><strong>${esc(row.nama)}</strong></td>
+        <td>${esc(row.instansi || '-')}</td>
+        <td>${esc(row.keperluan)}</td>
+        <td>${esc(row.kontak || '-')}</td>
+        <td>${row.created_at ? new Date(row.created_at).toLocaleString('id-ID') : '-'}</td>
+      </tr>
+    `).join('');
+  }
+
+  async function submitTiket(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target).entries());
+    try {
+      const res = await fetch('/api/tiket', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Gagal menyimpan');
+      e.target.reset();
+      showToast(`Tiket dibuat: ${json.id}`);
+      await fetchTiket();
+      switchTab('kanban');
+    } catch (err) {
+      showToast(`Error: ${err.message}`);
+    }
+  }
+
+  async function submitTamu(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target).entries());
+    try {
+      const res = await fetch('/api/buku-tamu', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'Gagal menyimpan');
+      e.target.reset();
+      showToast('Buku tamu tersimpan');
+      await fetchTamu();
+      switchTab('tamu');
+    } catch (err) {
+      showToast(`Error: ${err.message}`);
+    }
+  }
+
+  async function updateStatus(id, status) {
+    try {
+      const res = await fetch(`/api/tiket/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      if (!res.ok) throw new Error('Gagal update status');
+      showToast(`${id} â†’ ${status}`);
+      fetchTiket();
+    } catch (err) {
+      showToast(err.message);
+    }
+  }
+
+  async function deleteTiket(id) {
+    if (!confirm(`Hapus tiket ${id}?`)) return;
+    try {
+      const res = await fetch(`/api/tiket/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error('Gagal menghapus');
+      showToast(`Tiket ${id} dihapus`);
+      fetchTiket();
+    } catch (err) {
+      showToast(err.message);
+    }
+  }
+
+  function openModal(id) {
+    const t = state.tiket.find(x => x.id === id);
+    if (!t) return;
+    state.selectedId = id;
+    document.getElementById('modalTitle').textContent = `Tiket ${t.id}`;
+    document.getElementById('modalBody').innerHTML = `
+      <div><strong>Nama:</strong> ${esc(t.nama)}</div>
+      <div><strong>Instansi:</strong> ${esc(t.instansi || '-')}</div>
+      <div><strong>Kontak:</strong> ${esc(t.kontak || '-')}</div>
+      <div><strong>Topik:</strong> ${esc(t.topik || 'Umum')}</div>
+      <div><strong>Status:</strong> ${esc(t.status || 'Baru')}</div>
+      <div style="margin-top:8px;"><strong>Pesan:</strong><br>${esc(t.pesan)}</div>
+    `;
+    document.getElementById('modalCatatan').value = t.catatan || '';
+    document.getElementById('detailModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('detailModal').classList.remove('open');
+    state.selectedId = null;
+  }
+
+  async function saveCatatan() {
+    if (!state.selectedId) return;
+    const catatan = document.getElementById('modalCatatan').value;
+    try {
+      const res = await fetch(`/api/tiket/${encodeURIComponent(state.selectedId)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ catatan })
+      });
+      if (!res.ok) throw new Error('Gagal menyimpan catatan');
+      showToast('Catatan disimpan');
+      closeModal();
+      fetchTiket();
+    } catch (err) {
+      showToast(err.message);
+    }
+  }
+
+  refreshAll();
+</script>
+</body>
+</html>

@@ -918,7 +918,8 @@
   </div>
 
   <script>
-    let loggedInUser = null;
+    let localStorage.removeItem('b4t_cs_session');
+      loggedInUser = null;
     let allTickets = [];
     let currentViewMode = 'table';
     let activeKpiFilter = 'ALL';
@@ -1064,6 +1065,7 @@
     function performLogin() {
       if (!pendingAccount) return;
       loggedInUser = pendingAccount;
+      localStorage.setItem('b4t_cs_session', JSON.stringify({ user: loggedInUser, savedAt: Date.now() }));
 
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("dashboardScreen").classList.remove("hidden");
@@ -1092,6 +1094,7 @@
 
     function performLogout() {
       if (autoSyncTimer) clearInterval(autoSyncTimer);
+      localStorage.removeItem('b4t_cs_session');
       loggedInUser = null;
       pendingAccount = null;
 
@@ -2072,6 +2075,21 @@ async function submitComplaint(event) {
     btn.textContent = "Simpan Keluhan";
   }
 }
+      const SESSION_TTL_MS = 24 * 60 * 60 * 1000; // 24 jam
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem('b4t_cs_session') || 'null');
+        const isFresh = saved && saved.user && saved.savedAt && (Date.now() - saved.savedAt < SESSION_TTL_MS);
+        if (isFresh) {
+          pendingAccount = saved.user;
+          performLogin();
+        } else {
+          localStorage.removeItem('b4t_cs_session');
+        }
+      } catch (e) {
+        localStorage.removeItem('b4t_cs_session');
+      }
+    });
   </script>
 </body>
 

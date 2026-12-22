@@ -2,3 +2,5 @@
 .env
 .env.local
 .vercel
+setup-1.ps1
+*.ps1

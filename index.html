@@ -240,7 +240,44 @@
   <!-- ========================================== -->
   <!-- 2. DASHBOARD SCREEN -->
   <!-- ========================================== -->
-  <div id="dashboardScreen" class="min-h-screen flex flex-col hidden">
+  <div id="dashboardScreen" class="min-h-screen flex flex-col md:flex-row hidden">
+    <!-- Sidebar Kiri Biru -->
+    <aside id="dashboardSidebar" class="bg-blue-700 text-white w-full md:w-60 flex-shrink-0 flex flex-col justify-between p-4 shadow-lg">
+        <div class="space-y-4">
+            <div class="pb-3 border-b border-blue-600">
+                <h2 class="text-base font-bold tracking-wide">Dashboard B4T</h2>
+                <p class="text-xs text-blue-200 mt-0.5">Layanan CS &amp; Keluhan</p>
+            </div>
+
+            <!-- Navigasi & Aksi Operasional -->
+            <nav class="space-y-2">
+                <a href="/keluhan.html"
+                   class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-colors whitespace-nowrap">
+                    <span>Dashboard Keluhan</span>
+                </a>
+
+                <button type="button" onclick="loadTicketsFromServer()"
+                        class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-sm font-medium transition-colors whitespace-nowrap">
+                    <span id="refreshIcon" class="inline-block">&#x21bb;</span>
+                    <span>Sinkronkan</span>
+                </button>
+
+                <button type="button" id="btnExportExcel" onclick="exportDashboardToExcel()"
+                        class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition-colors whitespace-nowrap">
+                    <span>Export Excel</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Indikator Auto-Sync di bagian bawah sidebar -->
+        <div class="mt-6 pt-3 border-t border-blue-600 text-xs text-blue-100">
+            <div class="uppercase tracking-wider text-blue-300 font-semibold mb-1">Auto-Sync</div>
+            <div id="lastSyncTime" class="font-mono text-white">Menunggu sinkronisasi...</div>
+        </div>
+    </aside>
+
+    <!-- Pembungkus Header & Konten Utama -->
+    <div class="flex-1 flex flex-col min-w-0">
     <!-- TOP NAVBAR -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
@@ -257,43 +294,12 @@
         </div>
 
         <div class="flex items-center space-x-1.5 sm:space-x-2.5">
-          <div
-            class="flex items-center space-x-1.5 px-2 py-1 sm:px-3 sm:py-1 bg-emerald-50 text-emerald-800 rounded-lg sm:rounded-xl border border-emerald-200 text-[10px] sm:text-xs font-semibold shadow-2xs"
-            title="Auto-Sync tiap 2 menit">
-            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></span>
-            <span class="hidden md:inline">Auto-Sync</span>
-            <span class="text-[9px] sm:text-[10px] text-emerald-600 font-normal pl-1 border-l border-emerald-200"
-              id="lastSyncTime">Aktif</span>
-          </div>
+          
 
-          <button id="btnExportExcel" onclick="exportDashboardToExcel()"
-            class="hidden px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-semibold text-emerald-700 hover:text-white bg-emerald-50 hover:bg-emerald-600 border border-emerald-200 hover:border-emerald-600 rounded-lg sm:rounded-xl transition flex items-center space-x-1 cursor-pointer shadow-2xs"
-            title="Export data dashboard ke Excel (.xlsx)">
-            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
-              </path>
-            </svg>
-            <span class="hidden md:inline">Export Excel</span>
-          </button>
+          
 
-                    <a href="/keluhan.html"
-            class="px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-semibold text-rose-700 hover:text-white bg-rose-50 hover:bg-rose-600 border border-rose-200 hover:border-rose-600 rounded-lg sm:rounded-xl transition flex items-center space-x-1 shadow-2xs whitespace-nowrap"
-            title="Buka Dashboard Keluhan">
-            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-            <span class="hidden md:inline">Dashboard Keluhan</span>
-          </a>
-          <button onclick="loadTicketsFromServer()"
-            class="px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-600 hover:bg-slate-100 rounded-lg sm:rounded-xl border border-slate-200 transition flex items-center space-x-1 cursor-pointer shadow-2xs"
-            title="Tarik data terbaru">
-            <svg id="refreshIcon" class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor"
-              viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
-              </path>
-            </svg>
-            <span class="hidden md:inline">Sinkronkan</span>
-          </button>
+                    
+          
 
           <div
             class="flex items-center space-x-1.5 bg-slate-100/90 py-1 sm:py-1.5 px-2 sm:px-3 rounded-lg sm:rounded-xl border border-slate-200">

@@ -531,7 +531,7 @@
                   <div class="flex items-center space-x-1">
                     <span>Petugas / Penanggung Jawab</span>
                     <span id="headerQuickAssignHint"
-                      class="hidden text-[10px] text-indigo-600 font-bold bg-indigo-50 border border-indigo-200 px-1.5 py-0.2 rounded-full">Quick-Assign</span>
+                      class="hidden text-[10px] text-indigo-600 font-bold bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">Quick-Assign</span>
                   </div>
                 </th>
                 <th class="py-3.5 px-4 text-center">Aksi</th>
@@ -960,22 +960,22 @@
       const ticketNumber = row.nomor_tiket || String(row.buku_tamu_id);
       return {
         ticketId: row.ticket_id,
-        bukuTamuId: row.buku_tamu_id,
-        rowNumber: row.buku_tamu_id,
-        txNumber: ticketNumber,
-        timestamp: formatTicketTimestamp(row.created_at),
-        timeMs: row.created_at ? new Date(String(row.created_at).replace(" ", "T")).getTime() : 0,
+        bukuTamuId: row.rowNumber || row.buku_tamu_id,
+        rowNumber: row.rowNumber || row.buku_tamu_id,
+        txNumber: row.txNumber || ticketNumber,
+        timestamp: row.timestamp || formatTicketTimestamp(row.created_at),
+        timeMs: row.timeMs || (row.created_at ? new Date(String(row.created_at).replace(" ", "T")).getTime() : 0),
         sapaan: "",
         nama: row.nama || "",
         instansi: row.instansi || "Perorangan",
         wa: row.wa || "",
         waRaw,
         email: row.email || "",
-        layanan: row.topik || "",
-        pertanyaan: row.pesan || "",
-        assignedTo: row.petugas || "Belum Di-assign",
+        layanan: row.layanan || row.topik || "",
+        pertanyaan: row.pertanyaan || row.pesan || "",
+        assignedTo: row.assignedTo || row.petugas || "Belum Di-assign",
         status: row.status || "Belum Di-assign",
-        catatanCS: row.catatan_internal || "",
+        catatanCS: row.catatanCS || row.catatan_internal || "",
         detailLayanan: row.detail_layanan || "",
         kodeBooking: row.kode_booking || "",
         ambilSampel: row.ambil_sampel || "",
@@ -1417,7 +1417,7 @@
             ${getAssigneeHTML(t, 'table')}
           </td>
           <td class="py-3.5 px-4 text-center no-modal">
-  <div class="flex flex-col items-stretch gap-1.5 min-w-[110px]">
+  <div class="flex flex-col items-stretch gap-1.5 min-w-[130px] whitespace-nowrap">
     <button
       onclick="openDetailModal('${t.txNumber}')"
       type="button"
@@ -1656,7 +1656,7 @@
       try {
         await updateTicketOnServer(ticket.txNumber, {
           status: ticket.status,
-          petugas: ticket.assignedTo,
+          assignedTo: ticket.assignedTo, petugas: ticket.assignedTo,
           catatan_internal: ticket.catatanCS || ""
         });
         const now = new Date().toLocaleTimeString("id-ID", {
@@ -1769,7 +1769,7 @@
       try {
         await updateTicketOnServer(ticket.txNumber, {
           status: ticket.status,
-          petugas: ticket.assignedTo,
+          assignedTo: ticket.assignedTo, petugas: ticket.assignedTo,
           catatan_internal: ticket.catatanCS || ""
         });
         const now = new Date().toLocaleTimeString("id-ID", {
@@ -1937,7 +1937,7 @@
       try {
         await updateTicketOnServer(currentEditingTicket.txNumber, {
           status: payload.status,
-          petugas: payload.assignedTo,
+          assignedTo: payload.assignedTo, petugas: payload.assignedTo,
           catatan_internal: payload.catatanCS
         });
         showToast("Sukses: Data langsung ter-update di Turso!");

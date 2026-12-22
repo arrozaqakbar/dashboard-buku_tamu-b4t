@@ -1656,7 +1656,7 @@
       try {
         await updateTicketOnServer(ticket.txNumber, {
           status: ticket.status,
-          assignedTo: ticket.assignedTo, petugas: ticket.assignedTo,
+          assignedTo: ticket.assignedTo, assignedTo: ticket.assignedTo, petugas: ticket.assignedTo,
           catatan_internal: ticket.catatanCS || ""
         });
         const now = new Date().toLocaleTimeString("id-ID", {
@@ -1769,7 +1769,7 @@
       try {
         await updateTicketOnServer(ticket.txNumber, {
           status: ticket.status,
-          assignedTo: ticket.assignedTo, petugas: ticket.assignedTo,
+          assignedTo: ticket.assignedTo, assignedTo: ticket.assignedTo, petugas: ticket.assignedTo,
           catatan_internal: ticket.catatanCS || ""
         });
         const now = new Date().toLocaleTimeString("id-ID", {
@@ -1937,7 +1937,7 @@
       try {
         await updateTicketOnServer(currentEditingTicket.txNumber, {
           status: payload.status,
-          assignedTo: payload.assignedTo, petugas: payload.assignedTo,
+          assignedTo: payload.assignedTo, assignedTo: payload.assignedTo, petugas: payload.assignedTo,
           catatan_internal: payload.catatanCS
         });
         showToast("Sukses: Data langsung ter-update di Turso!");
